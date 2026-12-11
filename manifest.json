@@ -1,0 +1,21 @@
+{
+  "name": "F. B. I Motors Premium Garage",
+  "short_name": "FBI Motors",
+  "description": "Car Repair, 24/7 Secure Car Park & Car Wash — 1030 Chitowa Rd, Budiriro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#e60019",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

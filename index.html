@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F. B. I Motors Premium Garage</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e60019">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- FIRST PAGE ON LOAD: LOGIN / CREATE ACCOUNT / GUEST -->
+    <section id="auth-gate" class="auth-gate-screen">
+        <div class="auth-gate-card">
+            <h2>F. B. I Motors Premium Garage</h2>
+            <p class="auth-subtitle">1030 Chitowa Rd, Budiriro &bull; WhatsApp: 0780766912</p>
+
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="auth-tab active">Customer Login</button>
+                <button type="button" id="tab-register" class="auth-tab">Create Account</button>
+            </div>
+
+            <!-- Login Form (Accepts Username or Phone/WhatsApp) -->
+            <form id="gate-login-form" class="booking-form">
+                <input type="text" id="gate-login-identifier" placeholder="Username or Phone / WhatsApp Number" required>
+                <input type="password" id="gate-login-pass" placeholder="Password" required>
+                <button type="submit" class="submit-btn">Login &amp; Continue to Home</button>
+            </form>
+
+            <!-- Create Account Form (Includes Username & Optional Profile Pic) -->
+            <form id="gate-register-form" class="booking-form hidden-content">
+                <input type="text" id="gate-reg-name" placeholder="Full Name" required>
+                <input type="text" id="gate-reg-username" placeholder="Choose a Username (e.g. gangster)" required>
+                <input type="tel" id="gate-reg-phone" placeholder="Phone / WhatsApp Number" required>
+                <input type="text" id="gate-reg-vehicle" placeholder="Vehicle Make, Model &amp; Reg Plate">
+                <label class="file-upload-label">
+                    Profile Picture (optional):
+                    <input type="file" id="gate-reg-pic" accept="image/*">
+                </label>
+                <input type="password" id="gate-reg-pass" minlength="6" placeholder="Create Password (min. 6 characters)" required>
+                <button type="submit" class="submit-btn">Create Account &amp; Continue</button>
+            </form>
+
+            <p id="gate-status" class="vip-status" aria-live="polite"></p>
+
+            <div class="guest-divider"><span>OR</span></div>
+
+            <button type="button" id="continue-guest-btn" class="guest-btn">
+                Continue as Guest (Limited Access)
+            </button>
+            <p class="guest-note">Guests can browse general garage info &amp; contacts. Login or create an account for VIP access, perks, and service booking.</p>
+
+            <p class="fb-gate-row">
+                Follow us on <a href="https://www.facebook.com/FBImotorsandlogistics" target="_blank" rel="noopener">F. B. I Motors &amp; Logistics on Facebook</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- VERIFICATION SUCCESSFUL SCREEN -->
+    <section id="verify-screen" class="auth-gate-screen hidden-content">
+        <div class="auth-gate-card verify-card">
+            <img id="verify-avatar-preview" class="avatar-large hidden-content" alt="Member Profile Picture">
+            <div id="verify-check-icon" class="verify-badge">&#10004;</div>
+            <h2>Verification Successful</h2>
+            <p id="verify-welcome-text">Your account has been verified.</p>
+            <p class="meta-info">Full VIP &amp; garage access unlocked for F. B. I Motors Premium Garage.</p>
+            <button type="button" id="enter-page-btn" class="submit-btn" style="margin-top: 1rem; width: 100%;">
+                Go to Home Page
+            </button>
+        </div>
+    </section>
+
+    <!-- HOME PAGE & GARAGE APPLICATION (Hidden until Login / Guest) -->
+    <div id="app-shell" class="hidden-content">
+        <header id="site-header">
+            <div class="header-top-row">
+                <div class="logo">F. B. I Motors</div>
+                <div class="session-pill">
+                    <span id="network-status-pill" style="font-size:0.72rem; font-weight:bold;">Checking...</span>
+                    <img id="header-avatar" class="avatar-mini hidden-content" alt="Profile">
+                    <span id="session-badge">Guest</span>
+                    <button type="button" id="switch-account-btn" class="mini-logout-btn">Logout / Switch</button>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav-row">
+                    <!-- 1. About Us Dropdown -->
+                    <li class="dropdown">
+                        <button type="button" class="dropdown-btn">About Us &#9662;</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="#our-story" data-section="about" data-card="our-story">Our Story &amp; Mission</a></li>
+                            <li><a href="#our-team" data-section="about" data-card="our-team">Certified Mechanics</a></li>
+                            <li><a href="#why-us" data-section="about" data-card="why-us">Why Choose F. B. I Motors</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 2. Our Services Dropdown -->
+                    <li class="dropdown">
+                        <button type="button" class="dropdown-btn">Our Services &#9662;</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="#car-repair" data-section="services" data-card="car-repair">Car Repair &amp; Diagnostics</a></li>
+                            <li><a href="#car-park" data-section="services" data-card="car-park">24/7 Secure Car Park</a></li>
+                            <li><a href="#car-wash" data-section="services" data-card="car-wash">Express &amp; Full Car Wash</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 3. Community Clean up Dropdown -->
+                    <li class="dropdown">
+                        <button type="button" class="dropdown-btn">Community Clean up &#9662;</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="#cleanup-schedule" data-section="community" data-card="cleanup-schedule">Weekly Cleanup Schedule</a></li>
+                            <li><a href="#join-volunteer" data-section="community" data-card="join-volunteer" data-requires-member="true">How to Join &amp; Donate</a></li>
+                            <li><a href="#community-impact" data-section="community" data-card="community-impact">Past Neighborhood Projects</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 4. Request Service Button (Members Only) -->
+                    <li class="dropdown">
+                        <a href="#quick-booking" data-section="quick-booking" data-card="booking-card" data-requires-member="true" class="dropdown-btn request-btn">Request Service</a>
+                    </li>
+
+                    <!-- 5. Contacts & Ads Dropdown -->
+                    <li class="dropdown">
+                        <button type="button" class="dropdown-btn">Contacts &#9662;</button>
+                        <ul class="dropdown-menu right-menu">
+                            <li><a href="#contact-hours" data-section="contact" data-card="contact-hours">Phone, WhatsApp &amp; Facebook</a></li>
+                            <li><a href="#contact-location" data-section="contact" data-card="contact-location">Garage Address &amp; Directions</a></li>
+                            <li><a href="#live-map-feed" data-section="contact" data-card="live-map-feed">Live Map &amp; Camera Feed</a></li>
+                            <li><a href="#advertise-here" data-section="ads-section" data-card="advertise-here">Advertise Your Business</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 6. VIP Club Dropdown (Hidden for Guests, Visible Only to Verified Members) -->
+                    <li id="vip-nav-dropdown" class="dropdown hidden-content">
+                        <button type="button" class="dropdown-btn vip-btn">VIP Club &#9662;</button>
+                        <ul class="dropdown-menu right-menu">
+                            <li><a href="#vip-dashboard" data-section="vip-section" data-card="vip-dashboard" data-requires-member="true">My VIP Card &amp; Profile Pic</a></li>
+                            <li><a href="#vip-perks-claim" data-section="vip-section" data-card="vip-perks-claim" data-requires-member="true">Claim VIP Perks &amp; Roadside Assist</a></li>
+                            <li><a href="#db-admin-card" data-section="vip-section" data-card="db-admin-card" data-requires-member="true">Garage Database &amp; Logs</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="home">
+            <section id="hero-banner" class="hero">
+                <h1>F. B. I Motors Premium Garage</h1>
+                <p>Car Repair &amp; Diagnostics, Secure Car Park &amp; Full-Service Car Wash</p>
+                <p class="hero-location">1030 Chitowa Rd, Budiriro &bull; WhatsApp: 0780766912</p>
+                <div class="hero-social-row">
+                    <a href="https://wa.me/263780766912" target="_blank" rel="noopener" class="social-pill-btn wa-pill">WhatsApp Us</a>
+                    <a href="https://www.facebook.com/FBImotorsandlogistics" target="_blank" rel="noopener" class="social-pill-btn fb-pill">F. B. I Motors &amp; Logistics Facebook</a>
+                </div>
+                <p id="access-notice" class="hero-hint">Open a menu above and tap a sublink to view only that page's content.</p>
+
+                <!-- SPONSORED BUSINESS ADVERTISING STRIP ON HOME PAGE -->
+                <div class="home-ad-banner">
+                    <div class="ad-badge-row">
+                        <span class="ad-tag">SPONSORED PARTNER ADS</span>
+                        <a href="#advertise-here" data-section="ads-section" data-card="advertise-here" class="ad-cta-link">+ Advertise Your Business Here</a>
+                    </div>
+                    <div id="home-featured-ads" class="home-ads-grid"></div>
+                </div>
+            </section>
+
+            <!-- ABOUT US -->
+            <section id="about" class="page-section hidden-content">
+                <div class="detail-stack">
+                    <div id="our-story" class="detail-card hidden-content">
+                        <h3>Our Story &amp; Mission</h3>
+                        <p>Founded to provide honest, reliable premium automotive care under one roof at 1030 Chitowa Rd, Budiriro, F. B. I Motors combines mechanical repairs, safe parking, and thorough vehicle cleaning while keeping our neighborhood clean.</p>
+                    </div>
+                    <div id="our-team" class="detail-card hidden-content">
+                        <h3>Certified Mechanics</h3>
+                        <p>Our workshop in Budiriro is staffed by experienced technicians equipped with modern diagnostic scanners for petrol, diesel, and hybrid vehicles, suspension work, and electrical fault tracing.</p>
+                    </div>
+                    <div id="why-us" class="detail-card hidden-content">
+                        <h3>Why Choose F. B. I Motors</h3>
+                        <p>Transparent upfront quotes, quality spare parts, dependable turnaround, secure 24/7 parking, and active community cleanups along Chitowa Rd and Budiriro.</p>
+                    </div>
+                </div>
+                <div class="section-nav-bar">
+                    <button type="button" class="nav-control-btn back-btn">&#8592; Back</button>
+                    <button type="button" class="nav-control-btn home-btn">&#8962; Home</button>
+                    <button type="button" class="nav-control-btn forward-btn">Forward &#8594;</button>
+                </div>
+            </section>
+
+            <!-- SERVICES -->
+            <section id="services" class="page-section hidden-content">
+                <div class="detail-stack">
+                    <div id="car-repair" class="detail-card service-border hidden-content">
+                        <h3>Car Repair &amp; Diagnostics</h3>
+                        <p><strong>Includes:</strong> Engine tune-ups, brake pad &amp; disc replacement, suspension work, oil changes, battery testing, timing &amp; electrical circuit checks, and computer fault diagnostics.</p>
+                        <p class="meta-info">Location: 1030 Chitowa Rd, Budiriro | WhatsApp: 0780766912</p>
+                    </div>
+
+                    <div id="car-park" class="detail-card service-border hidden-content">
+                        <h3>24/7 Secure Car Park</h3>
+                        <p><strong>Includes:</strong> 70 monitored bays with 24-hour security supervision and flexible hourly, daily ($1/12 hrs), or monthly ($20/mo) parking passes.</p>
+                        <p class="meta-info">Open 24/7 at 1030 Chitowa Rd, Budiriro</p>
+                    </div>
+
+                    <div id="car-wash" class="detail-card service-border hidden-content">
+                        <h3>Express &amp; Full Car Wash</h3>
+                        <p><strong>Includes:</strong> Exterior wash, underbody rinse, interior vacuuming, dashboard polish, tire dressing, and full detailing.</p>
+                        <p class="meta-info">Express Wash: 25 mins | Full Valet Detailing: 90 mins</p>
+                    </div>
+                </div>
+                <div class="section-nav-bar">
+                    <button type="button" class="nav-control-btn back-btn">&#8592; Back</button>
+                    <button type="button" class="nav-control-btn home-btn">&#8962; Home</button>
+                    <button type="button" class="nav-control-btn forward-btn">Forward &#8594;</button>
+                </div>
+            </section>
+
+            <!-- COMMUNITY CLEAN UP -->
+            <section id="community" class="page-section hidden-content">
+                <div class="detail-stack">
+                    <div id="cleanup-schedule" class="detail-card community-border hidden-content">
+                        <h3>Weekly Cleanup Schedule</h3>
+                        <p>Every <strong>Saturday from 7:30 AM to 10:00 AM</strong>, F. B. I Motors staff and Budiriro neighbors meet around 1030 Chitowa Rd to clear litter, unblock storm drains, and keep surroundings tidy.</p>
+                    </div>
+
+                    <div id="join-volunteer" class="detail-card community-border hidden-content">
+                        <h3>How to Join &amp; Donate</h3>
+                        <p>Register below to volunteer or contribute cleanup supplies for this Saturday at 1030 Chitowa Rd, Budiriro.</p>
+                        <form id="cleanup-volunteer-form" class="booking-form">
+                            <input type="text" id="vol-name" placeholder="Your Full Name" required>
+                            <input type="tel" id="vol-phone" placeholder="Phone / WhatsApp Number" required>
+                            <select id="vol-type">
+                                <option value="Volunteer">Join as Saturday Volunteer</option>
+                                <option value="Donation">Donate Bags / Gloves / Refreshments</option>
+                            </select>
+                            <input type="text" id="vol-notes" placeholder="Notes (optional)">
+                            <button type="submit" class="submit-btn">Save Cleanup Entry</button>
+                            <p id="vol-status" class="form-status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                    <div id="community-impact" class="detail-card community-border hidden-content">
+                        <h3>Past Neighborhood Projects</h3>
+                        <p>Our team and volunteers regularly clear waste along Chitowa Rd, unblock drainage channels before heavy rains, and promote cleaner streets across Budiriro.</p>
+                    </div>
+                </div>
+                <div class="section-nav-bar">
+                    <button type="button" class="nav-control-btn back-btn">&#8592; Back</button>
+                    <button type="button" class="nav-control-btn home-btn">&#8962; Home</button>
+                    <button type="button" class="nav-control-btn forward-btn">Forward &#8594;</button>
+                </div>
+            </section>
+
+            <!-- REQUEST SERVICE FORM -->
+            <section id="quick-booking" class="page-section hidden-content">
+                <div class="detail-stack">
+                    <div id="booking-card" class="detail-card service-border hidden-content">
+                        <h3>Book Repair, Car Park, Car Wash, or Cleanup</h3>
+                        <form id="service-booking-form" class="booking-form">
+                            <input type="text" id="booking-name" placeholder="Your Name" required>
+                            <input type="tel" id="booking-phone" placeholder="Phone / WhatsApp Number" required>
+                            <select id="booking-service" required>
+                                <option value="">Select Service...</option>
+                                <option value="repair">Car Repair &amp; Diagnostics</option>
+                                <option value="park">24/7 Car Park Reservation</option>
+                                <option value="wash">Car Wash &amp; Detailing</option>
+                                <option value="volunteer">Join Community Clean up</option>
+                            </select>
+                            <input type="text" id="booking-notes" placeholder="Vehicle model, plate number, or issue details">
+                            <button type="submit" class="submit-btn">Save &amp; Send Request</button>
+                            <p id="booking-status" class="form-status" aria-live="polite"></p>
+                            <a id="whatsapp-forward-link" class="whatsapp-btn hidden-content" target="_blank" rel="noopener">
+                                Send This Request to WhatsApp (0780766912)
+                            </a>
+                        </form>
+                    </div>
+                </div>
+                <div class="section-nav-bar">
+                    <button type="button" class="nav-control-btn back-btn">&#8592; Back</button>
+                    <button type="button" class="nav-control-btn home-btn">&#8962; Home</button>
+                    <button type="button" class="nav-control-btn forward-btn">Forward &#8594;</button>
+                </div>
+            </section>
+
+            <!-- CONTACTS & LOCATION -->
+            <section id="contact" class="page-section hidden-content">
+                <div class="detail-stack">
+                    <div id="contact-hours" class="detail-card hidden-content">
+                        <h3>Phone, WhatsApp, Facebook &amp; Hours</h3>
+                        <p><strong>Garage:</strong> F. B. I Motors Premium Garage</p>
+                        <p><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/263780766912" target="_blank" rel="noopener">0780766912</a></p>
+                        <p><strong>Facebook Page:</strong> <a href="https://www.facebook.com/FBImotorsandlogistics" target="_blank" rel="noopener">facebook.com/FBImotorsandlogistics</a></p>
+                        <p><strong>Garage &amp; Wash Hours:</strong> Mon – Sat, 7:00 AM – 7:00 PM</p>
+                        <p><strong>Car Park Hours:</strong> Open 24 Hours, 7 Days a Week</p>
+                    </div>
+
+                    <div id="contact-location" class="detail-card hidden-content">
+                        <h3>Garage Address &amp; Directions</h3>
+                        <p><strong>Address:</strong> 1030 Chitowa Rd, Budiriro</p>
+                        <p>Easy drive-in access along Chitowa Rd in Budiriro for sedans, kombis, SUVs, and light commercial vehicles.</p>
+                    </div>
+
+                    <div id="live-map-feed" class="detail-card hidden-content">
+                        <h3>Live Map &amp; Garage Feed</h3>
+                        <p><strong>Location:</strong> 1030 Chitowa Rd, Budiriro, Harare</p>
+
+                        <!-- Online-Only Map & Camera Feed -->
+                        <div class="online-only">
+                            <div class="live-embed-box">
+                                <iframe
+                                    class="map-frame"
+                                    title="F. B. I Motors 1030 Chitowa Rd Budiriro Map"
+                                    src="https://maps.google.com/maps?q=Budiriro%2C%20Harare%2C%20Zimbabwe&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                            <div class="camera-feed-box">
+                                <p class="camera-label"><strong>Live Camera Feed:</strong> Connect your stream URL to <code>#garage-live-video</code> when online.</p>
+                                <video id="garage-live-video" class="live-video" controls playsinline muted preload="none"></video>
+                            </div>
+                        </div>
+
+                        <!-- Offline Fallback Card -->
+                        <div class="offline-fallback hidden-content" style="margin-top:0.75rem; padding:0.85rem; background:#f8f8f8; border-left:4px solid #ffd54f; border-radius:4px;">
+                            <p><strong>Offline Directions Mode:</strong> Live map and camera stream work automatically when connected to the internet.</p>
+                            <p style="margin-top:0.35rem;">Head along <strong>Chitowa Rd in Budiriro</strong> to <strong>1030 Chitowa Rd</strong>, or call/SMS <strong>0780766912</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-nav-bar">
+                    <button type="button" class="nav-control-btn back-btn">&#8592; Back</button>
+                    <button type="button" class="nav-control-btn home-btn">&#8962; Home</button>
+                    <button type="button" class="nav-control-btn forward-btn">Forward &#8594;</button>
+                </div>
+            </section>
+
+            <!-- PAID BUSINESS ADVERTISING & SPONSORSHIPS -->
+            <section id="ads-section" class="page-section hidden-content">
+                <div class="detail-stack">
+                    <div id="advertise-here" class="detail-card vip-border hidden-content">
+                        <h3>Advertise Your Business at F. B. I Motors</h3>
+                        <p class="vip-subtext">Promote your shop, spares, tyres, transport, or services to daily drivers &amp; VIP members in Budiriro (1030 Chitowa Rd).</p>
+
+                        <form id="business-ad-form" class="booking-form">
+                            <input type="text" id="ad-biz-name" placeholder="Business Name (e.g. Budiriro Spares)" required>
+                            <input type="text" id="ad-biz-tagline" placeholder="Short Ad Message / Offer (max 100 chars)" maxlength="100" required>
+                            <input type="tel" id="ad-biz-phone" placeholder="Business Phone / WhatsApp Number" required>
+                            <select id="ad-biz-tier">
+                                <option value="Home Featured Banner ($15/week)">Home Featured Banner — $15 / week</option>
+                                <option value="Directory Spotlight ($10/week)">Directory Spotlight — $10 / week</option>
+                                <option value="Monthly Garage Sponsor ($45/month)">Monthly Garage Sponsor — $45 / month</option>
+                            </select>
+                            <button type="submit" class="submit-btn">Publish Business Ad</button>
+                            <p id="ad-form-status" class="form-status" aria-live="polite"></p>
+                            <a id="ad-whatsapp-link" class="whatsapp-btn hidden-content" target="_blank" rel="noopener">
+                                Confirm Ad Payment on WhatsApp (0780766912)
+                            </a>
+                        </form>
+
+                        <div class="db-subbox">
+                            <h4>Active Partner Advertisements</h4>
+                            <div id="directory-ads-list" class="requests-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-nav-bar">
+                    <button type="button" class="nav-control-btn back-btn">&#8592; Back</button>
+                    <button type="button" class="nav-control-btn home-btn">&#8962; Home</button>
+                    <button type="button" class="nav-control-btn forward-btn">Forward &#8594;</button>
+                </div>
+            </section>
+
+            <!-- VIP PROFILE, EXCLUSIVE BENEFITS & GARAGE DATABASE (MEMBERS ONLY) -->
+            <section id="vip-section" class="page-section hidden-content">
+                <div class="detail-stack">
+                    <div id="vip-dashboard" class="detail-card vip-border hidden-content">
+                        <h3>F. B. I Motors VIP Club &amp; Exclusive Benefits</h3>
+                        <div id="vip-profile-details" class="vip-digital-card"></div>
+
+                        <div class="profile-pic-updater">
+                            <label class="file-upload-label">
+                                Update Profile Picture:
+                                <input type="file" id="update-vip-pic" accept="image/*">
+                            </label>
+                        </div>
+
+                        <h4 style="margin-top: 1rem; color: #b27b00;">Your Unlocked VIP Privileges:</h4>
+                        <ul id="vip-benefits-list" class="vip-benefits-list"></ul>
+
+                        <button type="button" id="logout-member-btn" class="submit-btn" style="margin-top: 1rem;">Sign Out</button>
+                    </div>
+
+                    <div id="vip-perks-claim" class="detail-card vip-border hidden-content">
+                        <h3>Claim VIP Perk / Priority Dispatch</h3>
+                        <p class="vip-subtext">Redeem an unlocked VIP benefit or request priority assistance at 1030 Chitowa Rd, Budiriro.</p>
+                        <form id="vip-perk-form" class="booking-form">
+                            <select id="vip-perk-select" required>
+                                <option value="">Choose VIP Privilege...</option>
+                                <option value="Priority Express Bay">Priority Express Bay</option>
+                                <option value="Free OBD-II Diagnostic Scan">Free OBD-II Diagnostic Scan</option>
+                                <option value="Reserved Front-Row Parking ($16/mo)">Reserved Front-Row Parking ($16/mo)</option>
+                                <option value="Free Monthly Express Wash">Free Monthly Express Wash</option>
+                                <option value="10% Off Repair Labor">10% Off Repair Labor</option>
+                                <option value="Budiriro Roadside & Jump-Start Assist">Budiriro Roadside &amp; Jump-Start Assist</option>
+                            </select>
+                            <input type="text" id="vip-perk-notes" placeholder="Vehicle reg plate, location, or preferred time">
+                            <button type="submit" class="submit-btn">Activate VIP Benefit</button>
+                            <p id="vip-perk-status" class="form-status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                    <div id="db-admin-card" class="detail-card service-border hidden-content">
+                        <h3>F. B. I Motors Database &amp; Live Operations</h3>
+                        <p class="meta-info" id="db-summary-counts"></p>
+
+                        <div class="db-subbox">
+                            <h4>24/7 Car Park Check-In</h4>
+                            <form id="carpark-checkin-form" class="booking-form">
+                                <input type="text" id="park-plate" placeholder="Vehicle Reg Plate (e.g. AHH 0222)" required>
+                                <select id="park-pass">
+                                    <option value="Daily ($1/12h)">Daily ($1 / 12 hrs)</option>
+                                    <option value="Monthly ($20/mo)">Monthly ($20 / month)</option>
+                                    <option value="VIP Pass ($16/mo)">VIP Reserved Pass ($16 / month)</option>
+                                </select>
+                                <button type="submit" class="submit-btn">Check In Vehicle</button>
+                            </form>
+                        </div>
+
+                        <div class="db-subbox">
+                            <h4>Customer Service Requests</h4>
+                            <div id="requests-list" class="requests-list"></div>
+                        </div>
+
+                        <div class="db-subbox">
+                            <h4>Parked Vehicles</h4>
+                            <div id="parked-list" class="requests-list"></div>
+                        </div>
+
+                        <div class="db-subbox">
+                            <button type="button" id="export-db-btn" class="nav-control-btn">Download Database Backup (.json)</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-nav-bar">
+                    <button type="button" class="nav-control-btn back-btn">&#8592; Back</button>
+                    <button type="button" class="nav-control-btn home-btn">&#8962; Home</button>
+                    <button type="button" class="nav-control-btn forward-btn">Forward &#8594;</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="db.js"></script>
+    <script>
+        const authGate = document.getElementById('auth-gate');
+        const verifyScreen = document.getElementById('verify-screen');
+        const appShell = document.getElementById('app-shell');
+        const gateStatus = document.getElementById('gate-status');
+
+        const dropdowns = document.querySelectorAll('.dropdown');
+        const sections = document.querySelectorAll('.page-section');
+        const allCards = document.querySelectorAll('.detail-card');
+        const heroBanner = document.getElementById('hero-banner');
+        const siteHeader = document.getElementById('site-header');
+        const headerTopRow = document.querySelector('.header-top-row');
+        const headerNav = document.querySelector('.nav');
+
+        let navHistory = [{ viewId: 'home' }];
+        let currentIndex = 0;
+
+        function showLoginFirst() {
+            appShell.classList.add('hidden-content');
+            verifyScreen.classList.add('hidden-content');
+            authGate.classList.remove('hidden-content');
+            gateStatus.textContent = '';
+        }
+
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const gateLoginForm = document.getElementById('gate-login-form');
+        const gateRegisterForm = document.getElementById('gate-register-form');
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabRegister.classList.remove('active');
+            gateLoginForm.classList.remove('hidden-content');
+            gateRegisterForm.classList.add('hidden-content');
+            gateStatus.textContent = '';
+        });
+
+        tabRegister.addEventListener('click', () => {
+            tabRegister.classList.add('active');
+            tabLogin.classList.remove('active');
+            gateRegisterForm.classList.remove('hidden-content');
+            gateLoginForm.classList.add('hidden-content');
+            gateStatus.textContent = '';
+        });
+
+        function showVerificationSuccess(session) {
+            authGate.classList.add('hidden-content');
+            appShell.classList.add('hidden-content');
+            verifyScreen.classList.remove('hidden-content');
+
+            const avatarPreview = document.getElementById('verify-avatar-preview');
+            const checkIcon = document.getElementById('verify-check-icon');
+            if (session.customer.profilePic) {
+                avatarPreview.src = session.customer.profilePic;
+                avatarPreview.classList.remove('hidden-content');
+                checkIcon.classList.add('hidden-content');
+            } else {
+                avatarPreview.classList.add('hidden-content');
+                checkIcon.classList.remove('hidden-content');
+            }
+
+            document.getElementById('verify-welcome-text').textContent =
+                `Welcome, ${session.customer.fullName} (@${session.customer.username || 'member'})! Your F. B. I Motors account is verified.`;
+        }
+
+        function syncHeaderAvatar(session) {
+            const headerAvatar = document.getElementById('header-avatar');
+            if (session && session.mode === 'member' && session.customer.profilePic) {
+                headerAvatar.src = session.customer.profilePic;
+                headerAvatar.classList.remove('hidden-content');
+            } else {
+                headerAvatar.classList.add('hidden-content');
+            }
+        }
+
+        function enterHomePage(session) {
+            authGate.classList.add('hidden-content');
+            verifyScreen.classList.add('hidden-content');
+            appShell.classList.remove('hidden-content');
+
+            const badge = document.getElementById('session-badge');
+            const notice = document.getElementById('access-notice');
+            const vipNav = document.getElementById('vip-nav-dropdown');
+
+            syncHeaderAvatar(session);
+
+            if (session && session.mode === 'member') {
+                badge.textContent = `VIP: @${session.customer.username || session.customer.fullName}`;
+                notice.textContent = 'Verified VIP Access: Priority workshop bays, free monthly wash, discounted parking & booking unlocked.';
+                vipNav.classList.remove('hidden-content');
+
+                document.getElementById('booking-name').value = session.customer.fullName;
+                document.getElementById('booking-phone').value = session.customer.phoneWhatsapp;
+                document.getElementById('vol-name').value = session.customer.fullName;
+                document.getElementById('vol-phone').value = session.customer.phoneWhatsapp;
+            } else {
+                badge.textContent = 'Guest (No VIP)';
+                notice.textContent = 'Guest Mode: VIP Club & booking features are locked. Tap "Logout / Switch" to login or create an account.';
+                vipNav.classList.add('hidden-content');
+            }
+
+            navHistory = [{ viewId: 'home' }];
+            currentIndex = 0;
+            renderState({ viewId: 'home' }, false);
+            refreshDatabaseViews();
+            updateConnectivityMode();
+        }
+
+        gateLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const identifier = document.getElementById('gate-login-identifier').value;
+            const pass = document.getElementById('gate-login-pass').value;
+            const res = await FbiMotorsDB.loginAccount({ identifier, password: pass });
+
+            if (!res.ok) {
+                gateStatus.textContent = res.message;
+                return;
+            }
+            gateLoginForm.reset();
+            showVerificationSuccess(res.session);
+        });
+
+        gateRegisterForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const picFile = document.getElementById('gate-reg-pic').files[0];
+            const profilePic = await FbiMotorsDB.resizeImageFile(picFile, 240);
+
+            const res = await FbiMotorsDB.registerAccount({
+                fullName: document.getElementById('gate-reg-name').value,
+                username: document.getElementById('gate-reg-username').value,
+                phoneWhatsapp: document.getElementById('gate-reg-phone').value,
+                vehicleDetails: document.getElementById('gate-reg-vehicle').value,
+                profilePic,
+                password: document.getElementById('gate-reg-pass').value
+            });
+
+            if (!res.ok) {
+                gateStatus.textContent = res.message;
+                return;
+            }
+            gateRegisterForm.reset();
+            showVerificationSuccess(res.session);
+        });
+
+        document.getElementById('update-vip-pic').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const dataUrl = await FbiMotorsDB.resizeImageFile(file, 240);
+            const updatedSession = FbiMotorsDB.updateMemberProfilePic(dataUrl);
+            if (updatedSession) {
+                syncHeaderAvatar(updatedSession);
+                refreshDatabaseViews();
+            }
+        });
+
+        document.getElementById('enter-page-btn').addEventListener('click', () => {
+            enterHomePage(FbiMotorsDB.getSession());
+        });
+
+        document.getElementById('continue-guest-btn').addEventListener('click', () => {
+            const guestSession = FbiMotorsDB.continueAsGuest();
+            enterHomePage(guestSession);
+        });
+
+        document.getElementById('switch-account-btn').addEventListener('click', () => {
+            FbiMotorsDB.logout();
+            showLoginFirst();
+        });
+
+        document.getElementById('logout-member-btn').addEventListener('click', () => {
+            FbiMotorsDB.logout();
+            showLoginFirst();
+        });
+
+        function setHeaderBarVisible(visible) {
+            if (visible) {
+                headerTopRow.classList.remove('hidden-content');
+                headerNav.classList.remove('hidden-content');
+                siteHeader.classList.remove('sublink-header');
+                document.body.classList.remove('fullscreen-active');
+            } else {
+                headerTopRow.classList.add('hidden-content');
+                headerNav.classList.add('hidden-content');
+                siteHeader.classList.add('sublink-header');
+                document.body.classList.add('fullscreen-active');
+            }
+        }
+
+        function clearAllViews() {
+            heroBanner.classList.add('hidden-content');
+            sections.forEach(sec => sec.classList.add('hidden-content'));
+            allCards.forEach(card => card.classList.add('hidden-content'));
+        }
+
+        function renderState(entry, recordHistory = true) {
+            clearAllViews();
+
+            if (entry.viewId === 'home') {
+                setHeaderBarVisible(true);
+                heroBanner.classList.remove('hidden-content');
+                refreshDatabaseViews();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                setHeaderBarVisible(false);
+                const targetSection = document.getElementById(entry.sectionId);
+                const targetCard = document.getElementById(entry.cardId);
+
+                if (targetSection) targetSection.classList.remove('hidden-content');
+                if (targetCard) targetCard.classList.remove('hidden-content');
+                refreshDatabaseViews();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            if (recordHistory) {
+                const current = navHistory[currentIndex];
+                const isSame =
+                    (entry.viewId === 'home' && current.viewId === 'home') ||
+                    (current.sectionId === entry.sectionId && current.cardId === entry.cardId);
+
+                if (!isSame) {
+                    navHistory = navHistory.slice(0, currentIndex + 1);
+                    navHistory.push(entry);
+                    currentIndex = navHistory.length - 1;
+                }
+            }
+
+            updateNavButtons();
+            updateConnectivityMode();
+        }
+
+        function updateNavButtons() {
+            document.querySelectorAll('.back-btn').forEach(btn => {
+                btn.disabled = currentIndex <= 0;
+            });
+            document.querySelectorAll('.forward-btn').forEach(btn => {
+                btn.disabled = currentIndex >= navHistory.length - 1;
+            });
+        }
+
+        dropdowns.forEach(dropdown => {
+            const btn = dropdown.querySelector('button.dropdown-btn');
+            if (!btn) return;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdowns.forEach(other => {
+                    if (other !== dropdown) other.classList.remove('open');
+                });
+                dropdown.classList.toggle('open');
+            });
+        });
+
+        document.querySelectorAll('[data-card]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdowns.forEach(dropdown => dropdown.classList.remove('open'));
+
+                const requiresMember = link.getAttribute('data-requires-member') === 'true';
+                const session = FbiMotorsDB.getSession();
+
+                if (requiresMember && (!session || session.mode !== 'member')) {
+                    alert('VIP & Booking features are restricted to verified members. Please Login or Create an Account.');
+                    showLoginFirst();
+                    return;
+                }
+
+                const sectionId = link.getAttribute('data-section');
+                const cardId = link.getAttribute('data-card');
+                renderState({ sectionId, cardId }, true);
+            });
+        });
+
+        document.querySelectorAll('.back-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderState(navHistory[currentIndex], false);
+                }
+            });
+        });
+
+        document.querySelectorAll('.home-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                renderState({ viewId: 'home' }, true);
+            });
+        });
+
+        document.querySelectorAll('.forward-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (currentIndex < navHistory.length - 1) {
+                    currentIndex++;
+                    renderState(navHistory[currentIndex], false);
+                }
+            });
+        });
+
+        document.getElementById('service-booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const record = FbiMotorsDB.addServiceRequest({
+                customerName: document.getElementById('booking-name').value,
+                phoneWhatsapp: document.getElementById('booking-phone').value,
+                serviceType: document.getElementById('booking-service').value,
+                notes: document.getElementById('booking-notes').value
+            });
+
+            document.getElementById('booking-status').textContent = navigator.onLine
+                ? `Saved to Database! Request #${record.id} (${record.serviceType}).`
+                : `Saved Offline (#${record.id}). Ready to send on WhatsApp once data/Wi-Fi reconnects.`;
+
+            const waText = encodeURIComponent(
+                `Hello F. B. I Motors (1030 Chitowa Rd, Budiriro), I submitted Request #${record.id}.\n` +
+                `Name: ${record.customerName}\nPhone: ${record.phoneWhatsapp}\nService: ${record.serviceType}\nDetails: ${record.notes || 'None'}`
+            );
+            const waLink = document.getElementById('whatsapp-forward-link');
+            waLink.href = `https://wa.me/263780766912?text=${waText}`;
+            waLink.classList.remove('hidden-content');
+
+            refreshDatabaseViews();
+        });
+
+        document.getElementById('cleanup-volunteer-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entry = FbiMotorsDB.addCleanupEntry({
+                participantName: document.getElementById('vol-name').value,
+                phoneWhatsapp: document.getElementById('vol-phone').value,
+                entryType: document.getElementById('vol-type').value,
+                notes: document.getElementById('vol-notes').value
+            });
+            document.getElementById('vol-status').textContent = `Saved Cleanup Entry #${entry.id} for ${entry.participantName}!`;
+            refreshDatabaseViews();
+        });
+
+        document.getElementById('business-ad-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ad = FbiMotorsDB.addBusinessAd({
+                businessName: document.getElementById('ad-biz-name').value,
+                tagline: document.getElementById('ad-biz-tagline').value,
+                contactPhone: document.getElementById('ad-biz-phone').value,
+                tier: document.getElementById('ad-biz-tier').value
+            });
+
+            document.getElementById('ad-form-status').textContent =
+                `Ad #${ad.id} saved for "${ad.businessName}" (${ad.tier})!`;
+
+            const waText = encodeURIComponent(
+                `Hello F. B. I Motors, I submitted Business Ad #${ad.id}.\n` +
+                `Business: ${ad.businessName}\nPlan: ${ad.tier}\nAd Copy: ${ad.tagline}\nContact: ${ad.contactPhone}`
+            );
+            const adWaLink = document.getElementById('ad-whatsapp-link');
+            adWaLink.href = `https://wa.me/263780766912?text=${waText}`;
+            adWaLink.classList.remove('hidden-content');
+
+            document.getElementById('business-ad-form').reset();
+            refreshDatabaseViews();
+        });
+
+        document.getElementById('vip-perk-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const res = FbiMotorsDB.claimVipPerk({
+                perkTitle: document.getElementById('vip-perk-select').value,
+                notes: document.getElementById('vip-perk-notes').value
+            });
+            const statusEl = document.getElementById('vip-perk-status');
+            statusEl.textContent = res.message;
+            if (res.ok) {
+                document.getElementById('vip-perk-form').reset();
+                refreshDatabaseViews();
+            }
+        });
+
+        document.getElementById('carpark-checkin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const session = FbiMotorsDB.getSession();
+            const res = FbiMotorsDB.checkInCarPark({
+                regPlate: document.getElementById('park-plate').value,
+                passType: document.getElementById('park-pass').value,
+                customerName: session?.customer?.fullName || ''
+            });
+            if (!res.ok) {
+                alert(res.message);
+                return;
+            }
+            document.getElementById('park-plate').value = '';
+            refreshDatabaseViews();
+        });
+
+        document.getElementById('export-db-btn').addEventListener('click', () => {
+            const blob = new Blob([FbiMotorsDB.exportBackup()], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'fbi-motors-database-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        function refreshDatabaseViews() {
+            const data = FbiMotorsDB.getAllData();
+            const session = data.activeSession;
+
+            const profileEl = document.getElementById('vip-profile-details');
+            if (profileEl && session && session.mode === 'member') {
+                const avatarHtml = session.customer.profilePic
+                    ? `<img src="${session.customer.profilePic}" alt="VIP Member Photo" class="vip-card-avatar">`
+                    : `<div class="vip-card-avatar-fallback">${session.customer.fullName.charAt(0).toUpperCase()}</div>`;
+
+                profileEl.innerHTML = `
+                    <div class="vip-card-flex">
+                        ${avatarHtml}
+                        <div>
+                            <p><strong>Member ID:</strong> ${session.customer.id}</p>
+                            <p><strong>Username:</strong> @${session.customer.username || 'member'}</p>
+                            <p><strong>Name:</strong> ${session.customer.fullName}</p>
+                            <p><strong>WhatsApp / Phone:</strong> ${session.customer.phoneWhatsapp}</p>
+                            <p><strong>Vehicle:</strong> ${session.customer.vehicleDetails || 'Not set'}</p>
+                            <p><strong>Status:</strong> Verified VIP Member &#10004;</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const benefitsListEl = document.getElementById('vip-benefits-list');
+            if (benefitsListEl && data.vipBenefitsCatalog) {
+                benefitsListEl.innerHTML = data.vipBenefitsCatalog
+                    .map(b => `<li><strong>${b.title}:</strong> ${b.detail}</li>`)
+                    .join('');
+            }
+
+            const homeAdsEl = document.getElementById('home-featured-ads');
+            const dirAdsEl = document.getElementById('directory-ads-list');
+            const ads = data.adListings || [];
+
+            if (homeAdsEl) {
+                homeAdsEl.innerHTML = ads.slice(-3).map(ad => `
+                    <div class="home-ad-card">
+                        <strong>${ad.businessName}</strong>
+                        <p>${ad.tagline}</p>
+                        <span>Call / WhatsApp: ${ad.contactPhone}</span>
+                    </div>
+                `).join('');
+            }
+
+            if (dirAdsEl) {
+                dirAdsEl.innerHTML = ads.slice().reverse().map(ad => `
+                    <div class="request-item">
+                        <p><strong>${ad.businessName}</strong> <span class="meta-info">(${ad.tier})</span></p>
+                        <p>${ad.tagline}</p>
+                        <p><strong>Contact:</strong> ${ad.contactPhone}</p>
+                    </div>
+                `).join('');
+            }
+
+            const occupiedCount = data.parkingBays.filter(b => b.status === 'Occupied').length;
+            const countsEl = document.getElementById('db-summary-counts');
+            if (countsEl) {
+                countsEl.textContent =
+                    `Members: ${data.customers.length} | Requests: ${data.serviceRequests.length} | ` +
+                    `Active Ads: ${ads.length} | VIP Perks: ${data.vipPerkClaims.length} | ` +
+                    `Car Park: ${occupiedCount}/70 Occupied`;
+            }
+
+            const reqList = document.getElementById('requests-list');
+            if (reqList) {
+                if (data.serviceRequests.length === 0) {
+                    reqList.innerHTML = '<p>No service requests saved yet.</p>';
+                } else {
+                    reqList.innerHTML = data.serviceRequests.slice().reverse().map(r => `
+                        <div class="request-item">
+                            <p><strong>#${r.id}</strong> — ${r.customerName} (${r.phoneWhatsapp})</p>
+                            <p><strong>Service:</strong> ${r.serviceType} | <strong>Status:</strong> ${r.status}</p>
+                            <p>${r.notes ? 'Notes: ' + r.notes : ''}</p>
+                            <div class="request-actions">
+                                <button type="button" onclick="FbiMotorsDB.updateRequestStatus('${r.id}', 'Confirmed'); refreshDatabaseViews();">Confirm</button>
+                                <button type="button" onclick="FbiMotorsDB.updateRequestStatus('${r.id}', 'Completed'); refreshDatabaseViews();">Complete</button>
+                                <button type="button" onclick="FbiMotorsDB.deleteRequest('${r.id}'); refreshDatabaseViews();">Delete</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const parkedList = document.getElementById('parked-list');
+            if (parkedList) {
+                const activeCars = data.parkingSessions.filter(s => s.status === 'Parked');
+                if (activeCars.length === 0) {
+                    parkedList.innerHTML = '<p>No vehicles currently checked into the 70-bay car park.</p>';
+                } else {
+                    parkedList.innerHTML = activeCars.map(s => `
+                        <div class="request-item">
+                            <p><strong>Bay ${s.bayNumber}</strong>${s.isVipBay ? ' [VIP Bay]' : ''} — Plate: <strong>${s.regPlate}</strong> (${s.passType})</p>
+                            <p>Checked in: ${new Date(s.checkInAt).toLocaleTimeString()}</p>
+                            <button type="button" onclick="FbiMotorsDB.checkOutCarPark('${s.id}'); refreshDatabaseViews();">Check Out Vehicle</button>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function updateConnectivityMode() {
+            const isOnline = navigator.onLine;
+            document.querySelectorAll('.online-only').forEach(el => {
+                el.classList.toggle('hidden-content', !isOnline);
+            });
+            document.querySelectorAll('.offline-fallback').forEach(el => {
+                el.classList.toggle('hidden-content', isOnline);
+            });
+            const connPill = document.getElementById('network-status-pill');
+            if (connPill) {
+                connPill.textContent = isOnline ? 'ONLINE' : 'OFFLINE';
+                connPill.style.color = isOnline ? '#4caf50' : '#ffd54f';
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            dropdowns.forEach(dropdown => dropdown.classList.remove('open'));
+            const extLink = e.target.closest('a[href^="https://wa.me"], a[href^="https://www.facebook.com"]');
+            if (extLink && !navigator.onLine) {
+                e.preventDefault();
+                alert('You are currently OFFLINE. Your data is saved locally; reconnect to data or Wi-Fi to open WhatsApp or Facebook.');
+            }
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+
+        window.addEventListener('online', updateConnectivityMode);
+        window.addEventListener('offline', updateConnectivityMode);
+        window.addEventListener('load', updateConnectivityMode);
+
+        // Start on the Login page first before Home
+        showLoginFirst();
+    </script>
+</body>
+</html>
