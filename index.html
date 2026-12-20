@@ -2,7 +2,2555 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta nam<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F. B. I Motors — Garage & VIP Hub</title>
+    <meta name="theme-color" content="#e60019">
+    <style>
+        :root {
+            --bg-void: #07090f;
+            --bg-elevated: rgba(14, 18, 30, 0.86);
+            --glass-border: rgba(56, 189, 248, 0.22);
+            --accent-red: #ff1e38;
+            --accent-gold: #ffd54f;
+            --accent-cyan: #38bdf8;
+            --accent-mint: #34d399;
+            --accent-green-btn: #16a34a;
+            --accent-green-hover: #15803d;
+            --accent-blue-btn: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius-squircle: 22px;
+
+            /* Topic-matched image layers (swap local paths like ./assets/wash.jpg for 100% offline use) */
+            --img-garage-bg: url("https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1600&q=80");
+            --img-repair-bg: url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=80");
+            --img-park-bg: url("https://images.unsplash.com/photo-1506521781763-4d35a4633a9c?auto=format&fit=crop&w=1400&q=80");
+            --img-wash-bg: url("https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1400&q=80");
+            --img-spotlight-bg: url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80");
+
+            --tech-grid-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='rgba(56,189,248,0.11)' stroke-width='1'%3E%3Cpath d='M0 40 H160 M0 80 H160 M0 120 H160 M40 0 V160 M80 0 V160 M120 0 V160'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='rgba(56,189,248,0.28)'/%3E%3Ccircle cx='120' cy='80' r='2.5' fill='rgba(255,213,79,0.28)'/%3E%3Ccircle cx='80' cy='120' r='2.5' fill='rgba(255,30,56,0.32)'/%3E%3Cpath d='M40 40 L80 80 L120 80' stroke='rgba(56,189,248,0.16)'/%3E%3C/g%3E%3C/svg%3E");
+            --tech-radar-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360'%3E%3Cg fill='none' stroke='rgba(56,189,248,0.16)' stroke-width='1.5'%3E%3Ccircle cx='480' cy='190' r='130' stroke-dasharray='6 6'/%3E%3Ccircle cx='480' cy='190' r='85'/%3E%3Ccircle cx='480' cy='190' r='40'/%3E%3Cpath d='M350 190 H610 M480 60 V320' stroke='rgba(255,213,79,0.12)'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; min-height: 100%; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            min-height: 100dvh;
+            padding-top: 6.5rem;
+            padding-bottom: 5.5rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .page-bg-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image:
+                radial-gradient(circle at 14% 16%, rgba(255, 30, 56, 0.22), transparent 40%),
+                radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.22), transparent 42%),
+                linear-gradient(180deg, rgba(7, 9, 15, 0.42) 0%, rgba(7, 9, 15, 0.52) 55%, rgba(7, 9, 15, 0.62) 100%),
+                var(--tech-grid-svg),
+                var(--custom-page-bg, var(--img-garage-bg));
+            background-size: auto, auto, cover, 160px 160px, cover;
+            background-position: center, center, center, top left, center;
+            background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+            pointer-events: none;
+        }
+
+        .hidden-content { display: none !important; }
+
+        @keyframes softBlinkAlert {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 213, 79, 0.65); }
+            50% { opacity: 0.35; box-shadow: 0 0 18px rgba(255, 213, 79, 0.2); }
+        }
+        @keyframes floatDriftA {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(0.4deg); }
+        }
+        @keyframes floatDriftB {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(6px) rotate(-0.4deg); }
+        }
+
+        .blink-alert { animation: softBlinkAlert 1.6s ease-in-out infinite; }
+        .drift-a { animation: floatDriftA 5.5s ease-in-out infinite; }
+        .drift-b { animation: floatDriftB 6.5s ease-in-out infinite; }
+
+        .moving-card-mode .bento-tile {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+        }
+        .moving-card-mode .bento-tile:hover {
+            transform: translateY(-6px) scale(1.012);
+            border-color: rgba(56, 189, 248, 0.55);
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0.6rem;
+            z-index: 300;
+            max-width: 1220px;
+            margin: 0 auto 1rem;
+            padding: 0.85rem 1.05rem;
+            border-radius: 24px;
+            background-image:
+                linear-gradient(120deg, rgba(12, 16, 28, 0.94), rgba(18, 26, 44, 0.9)),
+                var(--tech-grid-svg);
+            background-size: cover, 120px 120px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+            overflow: visible;
+        }
+
+        .header-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.65rem;
+            overflow: visible;
+        }
+
+        .header-left-cluster {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #ffffff, var(--accent-cyan), var(--accent-gold), var(--accent-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .identity-status-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.28rem;
+            min-height: 76px;
+            max-width: 112px;
+            padding: 0.55rem 0.6rem;
+            border-radius: 18px;
+            background-image:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(56, 189, 248, 0.1)),
+                var(--tech-grid-svg);
+            background-size: cover, 96px 96px;
+            border: 1px solid rgba(56, 189, 248, 0.36);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .identity-status-box:hover { border-color: rgba(255, 213, 79, 0.65); }
+
+        .profile-top-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.32rem;
+        }
+
+        .profile-pic-frame {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent-gold);
+            background: rgba(255, 213, 79, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .profile-pic-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-initial { font-size: 0.85rem; font-weight: 800; color: var(--accent-gold); }
+
+        .profile-meta-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.15;
+            max-width: 96px;
+        }
+        .name-tag-text {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 94px;
+        }
+        .role-subtag {
+            font-size: 0.64rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 94px;
+        }
+
+        .net-indicator-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+            background-color: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            transition: background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .net-indicator-dot.is-offline { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+        .chip-btn {
+            padding: 0.68rem 1.05rem;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(135deg, var(--accent-red), #9f1239);
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+        .chip-btn:hover { filter: brightness(1.08); }
+
+        .bottom-right-logout {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 250;
+            padding: 0.72rem 1.1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(135deg, var(--accent-red), #9f1239);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+        }
+        .bottom-right-logout:hover { filter: brightness(1.08); }
+
+        .nav, .nav-row { overflow: visible; }
+        .nav-row {
+            list-style: none;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: flex-start;
+            gap: 0.45rem;
+            width: max-content;
+            min-width: 100%;
+        }
+
+        .service-col-stack {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.26rem;
+            flex-shrink: 0;
+            overflow: visible;
+            transform: none !important;
+            animation: none !important;
+        }
+        .under-service-symbols {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 0.26rem;
+            flex-shrink: 0;
+            transform: none !important;
+            animation: none !important;
+        }
+
+        .mini-symbol-btn {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.64rem;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1;
+            flex-shrink: 0;
+            transform: none !important;
+            animation: none !important;
+        }
+        .mini-symbol-btn.is-on {
+            background: rgba(22, 163, 74, 0.24);
+            border: 1.5px solid #22c55e;
+            color: #4ade80;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.28);
+        }
+        .mini-symbol-btn.is-off {
+            background: rgba(239, 68, 68, 0.22);
+            border: 1.5px solid #ef4444;
+            color: #f87171;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.25);
+        }
+
+        .dropdown { position: relative; flex-shrink: 0; overflow: visible; }
+        .dropdown-btn {
+            padding: 0.66rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(135deg, var(--accent-red), #9f1239);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+        }
+        .dropdown-btn:hover { filter: brightness(1.08); }
+        .dropdown-btn.vip-btn {
+            border-color: rgba(255, 213, 79, 0.65);
+            background: linear-gradient(135deg, #be123c, #7f1d1d);
+            color: var(--accent-gold);
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            min-width: 235px;
+            list-style: none;
+            background-image:
+                linear-gradient(160deg, rgba(12, 16, 28, 0.99), rgba(20, 28, 46, 0.99)),
+                var(--tech-grid-svg);
+            background-size: cover, 110px 110px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 16px;
+            padding: 0.45rem;
+            z-index: 550;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
+        }
+        .dropdown.open .dropdown-menu { display: block; }
+        .dropdown-menu a {
+            display: block;
+            padding: 0.56rem 0.78rem;
+            border-radius: 10px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+        .dropdown-menu a:hover { background: rgba(56, 189, 248, 0.18); color: var(--accent-gold); }
+
+        .auth-gate-screen {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            padding: 0;
+            overflow-y: auto;
+            z-index: 9999;
+            background: transparent;
+        }
+
+        .glass-card {
+            background: var(--bg-elevated);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-squircle);
+            padding: 1.35rem;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-gate-card {
+            width: 100%;
+            min-height: 100%;
+            border-radius: 0;
+            border: none;
+            border-top: 5px solid var(--accent-red);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.75rem 1.25rem;
+            background-image:
+                linear-gradient(155deg, rgba(10, 14, 24, 0.88), rgba(255, 30, 56, 0.2)),
+                var(--tech-grid-svg),
+                var(--img-garage-bg);
+            background-size: cover, 120px 120px, cover;
+            background-position: center, top left, center;
+        }
+
+        @media (min-width: 600px) {
+            .auth-gate-screen { align-items: center; padding: 1.5rem; }
+            .auth-gate-card {
+                max-width: 450px;
+                min-height: auto;
+                border: 1px solid var(--glass-border);
+                border-top: 5px solid var(--accent-red);
+                border-radius: var(--radius-squircle);
+            }
+        }
+
+        .gate-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .lang-cycle-btn {
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--accent-gold);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .lang-cycle-btn:hover { border-color: var(--accent-gold); }
+
+        .auth-tabs { display: flex; gap: 0.5rem; margin: 1rem 0; }
+        .auth-tab {
+            flex: 1;
+            padding: 0.6rem;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.72);
+            color: var(--text-muted);
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .auth-tab.active {
+            background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .form-stack { display: flex; flex-direction: column; gap: 0.65rem; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.7rem 0.85rem;
+            border-radius: 14px;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            background-image: linear-gradient(180deg, rgba(9, 13, 24, 0.88), rgba(14, 20, 36, 0.88)), var(--tech-grid-svg);
+            background-size: cover, 96px 96px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+        textarea { min-height: 76px; resize: vertical; }
+
+        .btn-primary {
+            padding: 0.75rem 1rem;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-red), #be123c);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-small {
+            padding: 0.35rem 0.65rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 23, 42, 0.88);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .btn-small.gold { background: var(--accent-gold); color: #090d16; border-color: var(--accent-gold); }
+
+        .service-action-row { margin-top: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+
+        .btn-service-book-green {
+            padding: 0.65rem 1.15rem;
+            border-radius: 14px;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            background: linear-gradient(135deg, var(--accent-green-btn), var(--accent-green-hover));
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+        }
+        .btn-service-map-blue {
+            padding: 0.65rem 1.15rem;
+            border-radius: 14px;
+            border: 1px solid rgba(147, 197, 253, 0.48);
+            background: linear-gradient(135deg, var(--accent-blue-btn), var(--accent-blue-hover));
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+        }
+
+        .inline-service-booking-box {
+            margin-top: 0.9rem;
+            padding: 1rem;
+            border-radius: 18px;
+            background-image: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(10, 16, 28, 0.92)), var(--tech-grid-svg);
+            background-size: cover, 110px 110px;
+            border: 1px solid rgba(52, 211, 153, 0.42);
+        }
+
+        .btn-ghost {
+            padding: 0.68rem 1rem;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.72);
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .container-max { max-width: 1220px; margin: 0 auto; padding: 0 1rem; }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; margin-top: 0.85rem; }
+
+        .bento-tile {
+            background-color: var(--bg-elevated);
+            background-image: linear-gradient(155deg, rgba(13, 17, 29, 0.84), rgba(19, 27, 45, 0.78)), var(--tech-grid-svg);
+            background-size: cover, 128px 128px;
+            background-position: center, top left;
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-squircle);
+            padding: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tile-pic-hero {
+            background-image: linear-gradient(115deg, rgba(8, 12, 22, 0.88) 22%, rgba(255, 30, 56, 0.22) 100%), var(--tech-radar-svg), var(--img-garage-bg);
+            background-size: cover, cover, cover;
+            background-position: center, right center, center;
+        }
+        .tile-pic-telemetry {
+            background-image: linear-gradient(150deg, rgba(10, 16, 30, 0.88), rgba(56, 189, 248, 0.2)), var(--tech-radar-svg), var(--tech-grid-svg);
+            background-size: cover, cover, 104px 104px;
+            background-position: center, bottom right, top left;
+        }
+        .tile-pic-spotlight {
+            background-image: linear-gradient(135deg, rgba(12, 16, 28, 0.86), rgba(255, 213, 79, 0.16)), var(--tech-grid-svg), var(--img-spotlight-bg);
+            background-size: cover, 112px 112px, cover;
+            background-position: center, top left, center;
+        }
+        .tile-pic-quick {
+            background-image: linear-gradient(135deg, rgba(10, 18, 28, 0.86), rgba(52, 211, 153, 0.16)), var(--tech-radar-svg), var(--tech-grid-svg);
+            background-size: cover, cover, 112px 112px;
+        }
+        .tile-pic-comments {
+            background-image: linear-gradient(145deg, rgba(11, 15, 26, 0.88), rgba(56, 189, 248, 0.12)), var(--tech-grid-svg);
+            background-size: cover, 140px 140px;
+        }
+        .tile-pic-repair {
+            background-image: linear-gradient(115deg, rgba(9, 13, 24, 0.88) 32%, rgba(255, 30, 56, 0.2) 100%), var(--tech-grid-svg), var(--img-repair-bg);
+            background-size: cover, 120px 120px, cover;
+            background-position: center, top left, center;
+        }
+        .tile-pic-park {
+            background-image: linear-gradient(125deg, rgba(9, 15, 28, 0.86) 32%, rgba(56, 189, 248, 0.2) 100%), var(--tech-radar-svg), var(--img-park-bg);
+            background-size: cover, cover, cover;
+            background-position: center, right center, center;
+        }
+        .tile-pic-wash {
+            background-image: linear-gradient(115deg, rgba(9, 16, 28, 0.84) 28%, rgba(52, 211, 153, 0.22) 100%), var(--tech-grid-svg), var(--img-wash-bg);
+            background-size: cover, 120px 120px, cover;
+            background-position: center, top left, center;
+        }
+
+        .span-8 { grid-column: span 8; }
+        .span-6 { grid-column: span 6; }
+        .span-4 { grid-column: span 4; }
+        .span-12 { grid-column: span 12; }
+        @media (max-width: 900px) { .span-8, .span-6, .span-4 { grid-column: span 12; } }
+
+        .hero-kicker {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--accent-cyan);
+            margin-bottom: 0.55rem;
+        }
+        .hero-title {
+            font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+            line-height: 1.08;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-banner {
+            margin-top: 0.75rem;
+            padding: 0.65rem 0.9rem;
+            border-radius: 16px;
+            background-image: linear-gradient(90deg, rgba(255, 213, 79, 0.16), rgba(56, 189, 248, 0.1));
+            border: 1px solid rgba(255, 213, 79, 0.65);
+            color: var(--accent-gold);
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .bundle-notice {
+            margin-top: 0.6rem;
+            padding: 0.65rem 0.9rem;
+            border-radius: 14px;
+            background: rgba(255, 30, 56, 0.14);
+            border: 1px solid rgba(255, 213, 79, 0.55);
+            color: #fef08a;
+            font-size: 0.8rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .kpi-num { font-size: 1.8rem; font-weight: 900; color: var(--accent-gold); margin-top: 0.2rem; }
+        .tile-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--accent-cyan); }
+        .tile-title { font-size: 1.08rem; font-weight: 800; margin: 0.25rem 0 0.45rem; }
+
+        .comment-item {
+            padding: 0.8rem 0.95rem;
+            border-radius: 16px;
+            background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(255, 255, 255, 0.04)), var(--tech-grid-svg);
+            background-size: cover, 96px 96px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--accent-mint);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+        .comment-item.vip-review { border-left-color: var(--accent-gold); }
+        .comment-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.82rem; margin-bottom: 0.3rem; }
+        .comment-rating { color: var(--accent-gold); font-weight: 800; }
+
+        .pill-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 0.4rem;
+            margin-top: 0.5rem;
+        }
+        .wa-link { background: #25d366; color: #09130d; }
+        .fb-link { background: #1877f2; color: #fff; }
+        .fb-logo-icon { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
+
+        .sub-nav { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .sub-nav button {
+            padding: 0.5rem 0.85rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.82);
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .bay-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 0.45rem; margin-top: 0.75rem; }
+        .bay-box { padding: 0.5rem 0.25rem; border-radius: 12px; text-align: center; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+        .bay-free { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .bay-vip { background: rgba(255, 213, 79, 0.18); color: var(--accent-gold); border: 1px solid rgba(255, 213, 79, 0.5); }
+        .bay-occ { background: rgba(255, 30, 56, 0.35); color: #fff; border: 1px solid var(--accent-red); }
+        .bay-hold { background: rgba(56, 189, 248, 0.2); color: #bae6fd; border: 1px dashed rgba(56, 189, 248, 0.65); }
+
+        .duty-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            padding: 0.8rem 1rem;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            margin-bottom: 0.9rem;
+        }
+        .duty-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: rgba(34, 197, 94, 0.16);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.45);
+        }
+        .duty-pill.off { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.45); }
+
+        .ledger-toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0; }
+        .ledger-toolbar button {
+            padding: 0.45rem 0.75rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .ledger-toolbar button.active { background: linear-gradient(135deg, var(--accent-red), #be123c); border-color: transparent; }
+
+        .book-ledger-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(7, 10, 18, 0.92);
+        }
+        .book-ledger { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 760px; }
+        .book-ledger th, .book-ledger td { padding: 0.58rem 0.65rem; border-bottom: 1px solid rgba(148, 163, 184, 0.16); text-align: left; vertical-align: middle; }
+        .book-ledger th { position: sticky; top: 0; background: #10182b; color: var(--accent-gold); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+        .dept-tag { padding: 0.18rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+        .dept-park { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+        .dept-wash { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
+        .dept-repair { background: rgba(255, 213, 79, 0.2); color: #fde047; }
+
+        .bg-photo-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+    </style>
+</head>
+<body class="moving-card-mode">
+    <div id="garage-bg-layer" class="page-bg-backdrop" aria-hidden="true"></div>
+
+    <!-- FULL-SCREEN LOGIN / REGISTER / GUEST / ADMIN GATE -->
+    <section id="auth-gate" class="auth-gate-screen">
+        <div class="glass-card auth-gate-card drift-a">
+            <div class="gate-top-bar">
+                <span class="hero-kicker" style="margin-bottom:0;">BUDIRIRO &bull; HARARE</span>
+                <button type="button" id="login-lang-btn" class="lang-cycle-btn" title="Tap to switch language">Lang: EN (US)</button>
+            </div>
+            <h2>F. B. I Motors Premium Garage</h2>
+            <p style="color:var(--text-muted); font-size:0.84rem; margin-top:0.25rem;">
+                1030 Chitowa Rd, Budiriro &bull; WhatsApp / EcoCash: 0780766912
+            </p>
+
+            <div class="alert-banner blink-alert">
+                <span>ALERT: 70-Bay Car Park &amp; Express Wash Live</span>
+                <span>$1/12h &bull; $20/mo</span>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="auth-tab active">Login</button>
+                <button type="button" id="tab-register" class="auth-tab">Join VIP</button>
+            </div>
+
+            <form id="gate-login-form" class="form-stack">
+                <input type="text" id="gate-login-identifier" placeholder="Username or Phone / WhatsApp" required>
+                <input type="password" id="gate-login-pass" placeholder="Password" required>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem; color:var(--text-muted); cursor:pointer;">
+                    <input type="checkbox" id="keep-logged-in" checked style="width:auto; accent-color:var(--accent-red);">
+                    Keep me logged in on this device
+                </label>
+                <button type="submit" class="btn-primary">Enter Garage Hub</button>
+            </form>
+
+            <form id="gate-register-form" class="form-stack hidden-content">
+                <input type="text" id="gate-reg-name" placeholder="Full Name" required>
+                <input type="text" id="gate-reg-username" placeholder="Username (e.g. gangster)" required>
+                <input type="tel" id="gate-reg-phone" placeholder="Phone / WhatsApp" required>
+                <input type="text" id="gate-reg-vehicle" placeholder="Vehicle Make, Model &amp; Reg Plate">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem; color:var(--text-muted); text-align:left; cursor:pointer;">
+                    Profile Picture (optional):
+                    <input type="file" id="gate-reg-pic" accept="image/*">
+                </label>
+                <input type="password" id="gate-reg-pass" minlength="6" placeholder="Password (min. 6 chars)" required>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem; color:var(--text-muted); cursor:pointer;">
+                    <input type="checkbox" id="reg-keep-logged-in" checked style="width:auto; accent-color:var(--accent-red);">
+                    Keep me logged in on this device
+                </label>
+                <button type="submit" class="btn-primary">Create VIP Account</button>
+            </form>
+
+            <p id="gate-status" style="color:var(--accent-gold); font-size:0.84rem; margin-top:0.6rem;"></p>
+
+            <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+                <button type="button" id="continue-guest-btn" class="btn-ghost">Continue as Guest</button>
+                <button type="button" id="btn-admin-login" class="btn-ghost" style="border-color:rgba(255,30,56,0.65); color:#fda4af;">Admin Sign In (PIN)</button>
+                <a href="https://www.facebook.com/FBImotorsandlogistics" target="_blank" rel="noopener" class="pill-link fb-link" style="margin-right:0;">
+                    <svg class="fb-logo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                    </svg>
+                    <span>F. B. I Motors &amp; Logistics</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN APP -->
+    <div id="app-shell" class="hidden-content">
+        <header id="site-header" class="glass-header">
+            <div class="header-top-row">
+                <div class="header-left-cluster">
+                    <div id="top-identity-box" class="identity-status-box" data-section="vip-section" data-card="vip-dashboard" data-requires-staff="true" title="Profile &amp; Connection Status">
+                        <div class="profile-top-row">
+                            <div class="profile-pic-frame">
+                                <img id="header-avatar-img" class="hidden-content" alt="Profile Pic">
+                                <span id="header-avatar-initial" class="profile-initial">G</span>
+                            </div>
+                            <span id="net-status-dot" class="net-indicator-dot" aria-label="Online Status"></span>
+                        </div>
+                        <div class="profile-meta-stack">
+                            <span id="session-badge" class="name-tag-text">Guest</span>
+                            <span id="session-subtag" class="role-subtag">Profile</span>
+                        </div>
+                    </div>
+
+                    <div class="brand-mark">F. B. I MOTORS</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <ul class="nav-row">
+                    <li id="services-nav-col" class="service-col-stack">
+                        <div class="dropdown">
+                            <button type="button" class="dropdown-btn">Services &#9660;</button>
+                            <ul class="dropdown-menu">
+                                <li><a href="#car-repair" data-section="services" data-card="car-repair">Car Repair &amp; Diagnostics</a></li>
+                                <li><a href="#car-park" data-section="services" data-card="car-park">70-Bay Secure Car Park</a></li>
+                                <li><a href="#car-wash" data-section="services" data-card="car-wash">Express &amp; Full Car Wash</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="under-service-symbols" aria-label="Motion and Shuffle Symbols">
+                            <button type="button" id="toggle-drift-btn" class="mini-symbol-btn is-on" title="Motion: Tap to toggle" aria-label="Motion Toggle" aria-pressed="true">&#10003;</button>
+                            <button type="button" id="shuffle-tiles-btn" class="mini-symbol-btn is-on" title="Shuffle: Tap to shuffle tiles" aria-label="Shuffle Toggle" aria-pressed="true">&#10003;</button>
+                        </div>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="#advertise-here" data-section="ads-section" data-card="advertise-here" class="dropdown-btn">Partner Ads</a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#ecocash-pay-section" data-section="pay-section" data-card="ecocash-pay-card" class="dropdown-btn">EcoCash Pay</a>
+                    </li>
+                    <li id="vip-nav-dropdown" class="dropdown hidden-content">
+                        <button type="button" class="dropdown-btn vip-btn">VIP &amp; Logs &#9660;</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="#vip-dashboard" data-section="vip-section" data-card="vip-dashboard" data-requires-staff="true">My VIP Card</a></li>
+                            <li><a href="#duty-console" data-section="vip-section" data-card="duty-console" data-requires-staff="true">4-Admin Duty &amp; Book Logs</a></li>
+                            <li><a href="#db-admin-card" data-section="vip-section" data-card="db-admin-card" data-requires-staff="true">70-Bay &amp; Tickets Console</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <button type="button" id="switch-account-btn" class="bottom-right-logout">Logout</button>
+
+        <main id="home" class="container-max">
+            <div class="alert-banner blink-alert">
+                <span>LIVE EXAMPLE ALERT: Saturday Community Cleanup 7:30 AM &bull; VIP Front Bays Open ($16/mo)</span>
+                <span>1030 Chitowa Rd, Budiriro</span>
+            </div>
+
+            <div id="bento-main-grid" class="bento-grid">
+                <div class="bento-tile span-8 drift-a tile-pic-hero" data-tile-id="hero">
+                    <span class="hero-kicker">1030 CHITOWA RD, BUDIRIRO</span>
+                    <h1 class="hero-title">Precision Mechanics. 24/7 Parking. Spotless Detailing.</h1>
+                    <p id="access-notice" style="color:var(--text-muted); font-size:0.9rem; margin-top:0.35rem;">
+                        Hybrid Online/Offline Garage Hub &bull; WhatsApp / EcoCash: 0780766912
+                    </p>
+                    <div>
+                        <a href="https://wa.me/263780766912" target="_blank" rel="noopener" class="pill-link wa-link">WhatsApp 0780766912</a>
+                        <a href="https://www.facebook.com/FBImotorsandlogistics" target="_blank" rel="noopener" class="pill-link fb-link">
+                            <svg class="fb-logo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                            </svg>
+                            <span>Facebook</span>
+                        </a>
+                        <button type="button" class="chip-btn" style="margin-top:0.5rem;" data-section="pay-section" data-card="ecocash-pay-card">Pay EcoCash (0780766912)</button>
+                    </div>
+                </div>
+
+                <div class="bento-tile span-4 drift-b tile-pic-telemetry" data-tile-id="status">
+                    <span class="tile-tag">SYSTEM TELEMETRY</span>
+                    <div class="tile-title">70-Bay Car Park &amp; Tickets</div>
+                    <div id="bento-kpi-park" class="kpi-num">0 / 70 Bays</div>
+                    <p id="bento-kpi-tickets" style="color:var(--text-muted); font-size:0.84rem; margin-top:0.25rem;">0 open service tickets</p>
+                    <div class="alert-banner blink-alert" style="margin-top:0.7rem;">
+                        <span>BLINK ALERT: Diagnostic Bay Ready</span>
+                    </div>
+                </div>
+
+                <div class="bento-tile span-6 tile-pic-spotlight" data-tile-id="ads">
+                    <span class="tile-tag">LOCAL SPONSORS</span>
+                    <div class="tile-title">Budiriro Partner Spotlight</div>
+                    <div id="home-featured-ads" class="form-stack"></div>
+                </div>
+
+                <div class="bento-tile span-6 tile-pic-quick" data-tile-id="quick">
+                    <span class="tile-tag">OPEN A SERVICE TO BOOK</span>
+                    <div class="tile-title">Workshop, Car Park &amp; Wash</div>
+                    <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:0.75rem;">
+                        Enter any service below to read details and book that specific service using its green booking button.
+                    </p>
+                    <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                        <button type="button" class="chip-btn" data-section="services" data-card="car-repair">Car Repair</button>
+                        <button type="button" class="chip-btn" data-section="services" data-card="car-park">70-Bay Car Park</button>
+                        <button type="button" class="chip-btn" data-section="services" data-card="car-wash">Car Wash</button>
+                    </div>
+                </div>
+
+                <div class="bento-tile span-12 tile-pic-comments" data-tile-id="comments">
+                    <span class="tile-tag">DRIVER &amp; CUSTOMER VOICES</span>
+                    <div class="tile-title">How Customers Are Treated &amp; View F. B. I Motors Services</div>
+                    <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:0.8rem;">
+                        See how drivers rate our treatment, speed, and honesty on Chitowa Rd—or drop your own comment below.
+                    </p>
+
+                    <form id="customer-comment-form" class="bento-grid" style="margin-top:0; margin-bottom:1rem;">
+                        <div class="span-4">
+                            <input type="text" id="comment-author" placeholder="Your Name or Reg (e.g. Ticha - AHH 0222)" required>
+                        </div>
+                        <div class="span-4">
+                            <select id="comment-service">
+                                <option value="Car Repair & Diagnostics">Car Repair &amp; Diagnostics</option>
+                                <option value="24/7 Secure Car Park">24/7 Secure Car Park</option>
+                                <option value="Express & Full Car Wash">Express &amp; Full Car Wash</option>
+                                <option value="Customer Treatment & Staff">Customer Treatment &amp; Staff</option>
+                            </select>
+                        </div>
+                        <div class="span-4">
+                            <select id="comment-rating">
+                                <option value="5/5 ★ VIP Treatment">5/5 ★ VIP Treatment</option>
+                                <option value="5/5 ★ Honest & Fast">5/5 ★ Honest &amp; Fast</option>
+                                <option value="4/5 ★ Solid Value">4/5 ★ Solid Value</option>
+                            </select>
+                        </div>
+                        <div class="span-12">
+                            <textarea id="comment-text" placeholder="Share how you were treated and how you see F. B. I Motors services..." required></textarea>
+                        </div>
+                        <div class="span-12">
+                            <button type="submit" class="btn-primary">Post Customer Comment</button>
+                        </div>
+                    </form>
+
+                    <div id="customer-comments-list" class="form-stack"></div>
+                </div>
+            </div>
+        </main>
+
+        <section id="services" class="page-section container-max hidden-content">
+            <div class="bento-grid">
+                <div id="car-repair" class="bento-tile span-12 tile-pic-repair hidden-content">
+                    <span class="tile-tag">WORKSHOP</span>
+                    <div class="tile-title">Car Repair &amp; Diagnostics</div>
+                    <p style="color:var(--text-muted);">
+                        Engine tune-ups, brake pad &amp; disc work, suspension repairs, oil service, battery checks, and OBD-II fault diagnostics at 1030 Chitowa Rd, Budiriro.
+                    </p>
+
+                    <div class="service-action-row">
+                        <button type="button" class="btn-service-book-green" data-toggle-booking="book-box-repair">&#10003; Book Car Repair</button>
+                        <button type="button" class="btn-service-map-blue" data-section="contact" data-card="contact-hours">Contacts &amp; Map</button>
+                        <button type="button" class="chip-btn" data-section="pay-section" data-card="ecocash-pay-card">Pay EcoCash (0780766912)</button>
+                    </div>
+
+                    <div id="book-box-repair" class="inline-service-booking-box hidden-content">
+                        <div class="tile-title" style="color:var(--accent-mint); margin-bottom:0.5rem;">Book Car Repair Only</div>
+                        <form class="form-stack service-specific-form" data-service-key="repair" data-service-label="Car Repair & Diagnostics">
+                            <input type="text" class="svc-name" placeholder="Your Full Name" required>
+                            <input type="tel" class="svc-phone" placeholder="Phone / WhatsApp Number" required>
+                            <input type="text" class="svc-notes" placeholder="Vehicle make/model, reg plate &amp; repair/fault details" required>
+                            <button type="submit" class="btn-service-book-green">Confirm Car Repair Booking</button>
+                            <p class="svc-status" style="color:var(--accent-gold); font-size:0.84rem;"></p>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="car-park" class="bento-tile span-12 tile-pic-park hidden-content">
+                    <span class="tile-tag">24/7 SECURITY</span>
+                    <div class="tile-title">70-Bay Secure Car Park</div>
+                    <p style="color:var(--text-muted);">
+                        Daily Pass ($1 / 12 hrs), Monthly Pass ($20 / month), and VIP Front-Row Bays B-01 to B-15 ($16 / month) with round-the-clock supervision at 1030 Chitowa Rd.
+                    </p>
+                    <div class="bundle-notice" role="note">
+                        <strong>Monthly Bundle Rule (Like Airtime):</strong> Valid for 30 days from activation — <strong>use it or lose it</strong>. Missed days or full weeks do <strong>not</strong> roll over, extend, or refund.
+                    </div>
+
+                    <div class="service-action-row">
+                        <button type="button" class="btn-service-book-green" data-toggle-booking="book-box-park">&#10003; Book Car Park Bay</button>
+                        <button type="button" class="btn-service-map-blue" data-section="contact" data-card="contact-hours">Contacts &amp; Map</button>
+                        <button type="button" class="chip-btn" data-section="pay-section" data-card="ecocash-pay-card">Pay EcoCash (0780766912)</button>
+                    </div>
+
+                    <div id="book-box-park" class="inline-service-booking-box hidden-content">
+                        <div class="tile-title" style="color:var(--accent-mint); margin-bottom:0.5rem;">Book 24/7 Car Park Only</div>
+                        <form class="form-stack service-specific-form" data-service-key="park" data-service-label="24/7 Secure Car Park">
+                            <input type="text" class="svc-name" placeholder="Your Full Name" required>
+                            <input type="tel" class="svc-phone" placeholder="Phone / WhatsApp Number" required>
+                            <select class="svc-pass">
+                                <option value="Daily Pass ($1 / 12 hrs)">Daily Pass ($1 / 12 hrs)</option>
+                                <option value="Monthly Bundle ($20 / month • No Rollover)">Monthly Bundle ($20 / month • No Rollover)</option>
+                                <option value="VIP Front-Row Bundle ($16 / month • No Rollover)">VIP Front-Row Bundle ($16 / month • No Rollover)</option>
+                            </select>
+                            <input type="text" class="svc-notes" placeholder="Vehicle reg plate &amp; arrival time" required>
+                            <button type="submit" class="btn-service-book-green">Confirm Car Park Booking</button>
+                            <p class="svc-status" style="color:var(--accent-gold); font-size:0.84rem;"></p>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="car-wash" class="bento-tile span-12 tile-pic-wash hidden-content">
+                    <span class="tile-tag">DETAILING</span>
+                    <div class="tile-title">Express &amp; Full Car Wash</div>
+                    <p style="color:var(--text-muted);">
+                        Exterior wash, underbody rinse, interior vacuuming, dashboard polish, tire dressing, and full detailing at 1030 Chitowa Rd, Budiriro.
+                    </p>
+
+                    <div class="service-action-row">
+                        <button type="button" class="btn-service-book-green" data-toggle-booking="book-box-wash">&#10003; Book Car Wash</button>
+                        <button type="button" class="btn-service-map-blue" data-section="contact" data-card="contact-hours">Contacts &amp; Map</button>
+                        <button type="button" class="chip-btn" data-section="pay-section" data-card="ecocash-pay-card">Pay EcoCash (0780766912)</button>
+                    </div>
+
+                    <div id="book-box-wash" class="inline-service-booking-box hidden-content">
+                        <div class="tile-title" style="color:var(--accent-mint); margin-bottom:0.5rem;">Book Car Wash Only</div>
+                        <form class="form-stack service-specific-form" data-service-key="wash" data-service-label="Express & Full Car Wash">
+                            <input type="text" class="svc-name" placeholder="Your Full Name" required>
+                            <input type="tel" class="svc-phone" placeholder="Phone / WhatsApp Number" required>
+                            <select class="svc-pass">
+                                <option value="Express Wash (25 mins)">Express Wash (25 mins)</option>
+                                <option value="Full Valet Detailing (90 mins)">Full Valet Detailing (90 mins)</option>
+                            </select>
+                            <input type="text" class="svc-notes" placeholder="Vehicle reg plate &amp; preferred time" required>
+                            <button type="submit" class="btn-service-book-green">Confirm Car Wash Booking</button>
+                            <p class="svc-status" style="color:var(--accent-gold); font-size:0.84rem;"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-photo-bar">
+                <label class="btn-small gold" style="cursor:pointer;">
+                    Set Full-Page Background Photo
+                    <input type="file" class="page-bg-upload" accept="image/*" style="display:none;">
+                </label>
+                <button type="button" class="btn-small page-bg-reset">Reset Default</button>
+                <span class="page-bg-status" style="font-size:0.78rem; color:var(--text-muted);"></span>
+            </div>
+
+            <div class="sub-nav">
+                <button type="button" class="home-btn">&#8962; Back to Home</button>
+            </div>
+        </section>
+
+        <section id="pay-section" class="page-section container-max hidden-content">
+            <div class="bento-tile tile-pic-telemetry hidden-content" id="ecocash-pay-card">
+                <span class="tile-tag">ECOCASH DIRECT PAYMENT</span>
+                <div class="tile-title">Pay F. B. I Motors via EcoCash</div>
+                <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.75rem;">
+                    EcoCash Number: <strong style="color:var(--accent-gold);">0780766912</strong> &bull; Dial <strong>*151#</strong> to send payment, then log your reference below.
+                </p>
+                <div class="bundle-notice" style="margin-bottom:0.75rem;">
+                    Monthly ($20) &amp; VIP ($16) bundles expire after 30 days with no rollover for missed days or weeks.
+                </div>
+
+                <form id="ecocash-payment-form" class="form-stack">
+                    <input type="text" id="eco-payer-name" placeholder="Payer Name or Vehicle Reg" required>
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="number" id="eco-amount" step="0.01" min="0.01" placeholder="Amount (e.g. 1.00 or 20.00)" required>
+                        <select id="eco-currency" style="max-width:120px;">
+                            <option value="USD">USD</option>
+                            <option value="ZiG">ZiG</option>
+                        </select>
+                    </div>
+                    <input type="text" id="eco-tx-ref" placeholder="EcoCash Confirmation / Reference Code" required>
+                    <div class="service-action-row" style="margin-top:0.2rem;">
+                        <button type="button" id="eco-copy-btn" class="btn-service-map-blue">Copy 0780766912</button>
+                        <button type="submit" class="btn-service-book-green">Save Payment Ref to Database</button>
+                        <a id="eco-wa-confirm-link" href="https://wa.me/263780766912" target="_blank" rel="noopener" class="pill-link wa-link" style="margin:0;">WhatsApp Proof</a>
+                    </div>
+                </form>
+
+                <p id="eco-pay-status" style="margin-top:0.65rem; font-size:0.84rem; color:var(--accent-gold);"></p>
+                <div id="recent-ecocash-logs" class="form-stack" style="margin-top:0.85rem;"></div>
+            </div>
+
+            <div class="bg-photo-bar">
+                <label class="btn-small gold" style="cursor:pointer;">
+                    Set Full-Page Background Photo
+                    <input type="file" class="page-bg-upload" accept="image/*" style="display:none;">
+                </label>
+                <button type="button" class="btn-small page-bg-reset">Reset Default</button>
+                <span class="page-bg-status" style="font-size:0.78rem; color:var(--text-muted);"></span>
+            </div>
+
+            <div class="sub-nav">
+                <button type="button" class="home-btn">&#8962; Back to Home</button>
+            </div>
+        </section>
+
+        <section id="ads-section" class="page-section container-max hidden-content">
+            <div class="bento-tile tile-pic-spotlight hidden-content" id="advertise-here">
+                <span class="tile-tag">SPONSORSHIPS</span>
+                <div class="tile-title">Advertise Your Business</div>
+                <form id="business-ad-form" class="form-stack">
+                    <input type="text" id="ad-biz-name" placeholder="Business Name" required>
+                    <input type="text" id="ad-biz-tagline" placeholder="Short Offer / Tagline" required>
+                    <input type="tel" id="ad-biz-phone" placeholder="Contact Phone" required>
+                    <select id="ad-biz-tier">
+                        <option value="Home Featured Banner ($15/week)">Home Featured Banner ($15/week)</option>
+                        <option value="Directory Spotlight ($10/week)">Directory Spotlight ($10/week)</option>
+                        <option value="Monthly Garage Sponsor ($45/month)">Monthly Garage Sponsor ($45/month)</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Publish Ad</button>
+                    <p id="ad-form-status" style="color:var(--accent-gold); font-size:0.85rem;"></p>
+                </form>
+                <div id="ads-manage-list" class="form-stack" style="margin-top:1rem;"></div>
+            </div>
+            <div class="bg-photo-bar">
+                <label class="btn-small gold" style="cursor:pointer;">
+                    Set Full-Page Background Photo
+                    <input type="file" class="page-bg-upload" accept="image/*" style="display:none;">
+                </label>
+                <button type="button" class="btn-small page-bg-reset">Reset Default</button>
+                <span class="page-bg-status" style="font-size:0.78rem; color:var(--text-muted);"></span>
+            </div>
+            <div class="sub-nav">
+                <button type="button" class="home-btn">&#8962; Back to Home</button>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section container-max hidden-content">
+            <div class="bento-tile tile-pic-telemetry hidden-content" id="contact-hours">
+                <span class="tile-tag">LOCATION &amp; HYBRID MAP</span>
+                <div class="tile-title">1030 Chitowa Rd, Budiriro</div>
+                <p style="color:var(--text-muted);">WhatsApp / EcoCash: 0780766912 &bull; Facebook: facebook.com/FBImotorsandlogistics</p>
+                <div class="online-only" style="margin-top:0.85rem;">
+                    <iframe
+                        style="width:100%; height:240px; border:0; border-radius:16px;"
+                        title="Budiriro Map"
+                        src="https://maps.google.com/maps?q=Budiriro%2C%20Harare%2C%20Zimbabwe&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <div class="offline-fallback hidden-content alert-banner" style="margin-top:0.75rem;">
+                    <span>Offline Mode: Drive along Chitowa Rd to Stand 1030, Budiriro or call 0780766912.</span>
+                </div>
+            </div>
+            <div class="bg-photo-bar">
+                <label class="btn-small gold" style="cursor:pointer;">
+                    Set Full-Page Background Photo
+                    <input type="file" class="page-bg-upload" accept="image/*" style="display:none;">
+                </label>
+                <button type="button" class="btn-small page-bg-reset">Reset Default</button>
+                <span class="page-bg-status" style="font-size:0.78rem; color:var(--text-muted);"></span>
+            </div>
+            <div class="sub-nav">
+                <button type="button" class="home-btn">&#8962; Back to Home</button>
+            </div>
+        </section>
+
+        <section id="vip-section" class="page-section container-max hidden-content">
+            <div class="bento-tile tile-pic-hero hidden-content" id="vip-dashboard">
+                <span class="tile-tag">VIP PASS</span>
+                <div class="tile-title">My VIP Membership</div>
+                <div id="vip-profile-details" style="color:var(--accent-gold);"></div>
+            </div>
+
+            <div class="bento-tile tile-pic-telemetry hidden-content" id="duty-console" style="margin-top:1rem;">
+                <span class="tile-tag">SHIFT DUTY &amp; BOOK LOGS</span>
+                <div class="tile-title">4-Admin Duty Desk &amp; Fast Operations Book</div>
+
+                <div class="duty-bar">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                        <span id="duty-status-pill" class="duty-pill off">OFF DUTY</span>
+                        <span id="duty-clock-meta" style="font-size:0.8rem; color:var(--text-muted);">Select your admin name &amp; PIN to clock in</span>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                        <select id="duty-admin-select" style="width:auto; padding:0.45rem 0.65rem; font-size:0.8rem;"></select>
+                        <input type="password" id="duty-admin-pin" placeholder="PIN" style="width:88px; padding:0.45rem 0.6rem; font-size:0.8rem;">
+                        <button type="button" id="duty-clock-in-btn" class="btn-small gold">Clock In</button>
+                        <button type="button" id="duty-clock-out-btn" class="btn-small">Clock Out</button>
+                    </div>
+                </div>
+
+                <form id="fast-ops-form" class="bento-grid" style="margin-top:0; gap:0.55rem;">
+                    <div class="span-4">
+                        <select id="ops-dept">
+                            <option value="park">Car Park (70-Bay • $1/12h • $20/mo)</option>
+                            <option value="wash">Car Wash (Express / Full Valet)</option>
+                            <option value="repair">Car Repair &amp; Diagnostics</option>
+                        </select>
+                    </div>
+                    <div class="span-4">
+                        <input type="text" id="ops-plate" placeholder="Reg Plate (e.g. AHH 0222)" required>
+                    </div>
+                    <div class="span-4">
+                        <input type="text" id="ops-detail" placeholder="Bay / Package / Fault (e.g. B-04 or Brake pads)" required>
+                    </div>
+                    <div class="span-4">
+                        <input type="text" id="ops-amount" placeholder="Rate / EcoCash Ref (e.g. $1 or ECO-99)">
+                    </div>
+                    <div class="span-4">
+                        <select id="ops-status">
+                            <option value="Active / In Bay">Active / In Bay</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed / Paid">Completed / Paid</option>
+                        </select>
+                    </div>
+                    <div class="span-4">
+                        <button type="submit" class="btn-primary">+ Append to Shift Book</button>
+                    </div>
+                </form>
+
+                <div class="ledger-toolbar">
+                    <button type="button" class="active" data-ledger-filter="all">All Logs</button>
+                    <button type="button" data-ledger-filter="park">Car Park</button>
+                    <button type="button" data-ledger-filter="wash">Car Wash</button>
+                    <button type="button" data-ledger-filter="repair">Car Repair</button>
+                    <input type="text" id="ledger-search" placeholder="Filter plate, admin, or note..." style="width:210px; padding:0.42rem 0.65rem; font-size:0.78rem;">
+                </div>
+
+                <div class="book-ledger-wrap">
+                    <table class="book-ledger">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>On Duty</th>
+                                <th>Dept</th>
+                                <th>Reg Plate</th>
+                                <th>Details</th>
+                                <th>Rate / Ref</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ops-book-tbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="tile-title" style="font-size:0.95rem; margin-top:1rem;">Duty Shift History (Who Worked When)</div>
+                <div id="duty-shifts-list" class="form-stack"></div>
+
+                <div class="bg-photo-bar">
+                    <label class="btn-small gold" style="cursor:pointer;">
+                        Set Full-Page Background Photo
+                        <input type="file" class="page-bg-upload" accept="image/*" style="display:none;">
+                    </label>
+                    <button type="button" class="btn-small page-bg-reset">Reset Default</button>
+                    <span class="page-bg-status" style="font-size:0.78rem; color:var(--text-muted);"></span>
+                </div>
+            </div>
+
+            <div class="bento-tile tile-pic-telemetry hidden-content" id="db-admin-card" style="margin-top:1rem;">
+                <span class="tile-tag">OPERATIONS</span>
+                <div class="tile-title">70-Bay Grid, Regulars &amp; Tickets</div>
+                <form id="carpark-checkin-form" class="form-stack" style="margin-bottom:0.75rem;">
+                    <input type="text" id="park-plate" placeholder="Vehicle Reg Plate (e.g. AHH 0222)" required>
+                    <input type="text" id="park-driver" placeholder="Driver Name (optional for regulars)">
+                    <select id="park-pass">
+                        <option value="Daily ($1/12h)">Daily ($1 / 12 hrs)</option>
+                        <option value="Monthly Bundle ($20/mo • No Rollover)">Monthly Bundle ($20 / month • No Rollover)</option>
+                        <option value="VIP Bundle ($16/mo • No Rollover)">VIP Reserved Bundle ($16 / month • No Rollover)</option>
+                    </select>
+                    <p id="park-bundle-note" class="bundle-notice">
+                        Monthly ($20/mo) &amp; VIP ($16/mo) act as 30-day airtime-style bundles: unused days from a 1-day or 1-week absence expire with no rollover.
+                    </p>
+                    <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem; color:var(--text-muted); cursor:pointer;">
+                        <input type="checkbox" id="park-save-regular" style="width:auto; accent-color:var(--accent-red);">
+                        Save as Regular Vehicle for 1-tap daily check-in
+                    </label>
+                    <button type="submit" class="btn-primary">Check In Bay</button>
+                </form>
+
+                <div class="tile-title" style="font-size:0.95rem; margin-top:0.5rem;">Regular Vehicles (1-Tap Check-In)</div>
+                <div id="regulars-list" class="form-stack" style="margin-bottom:0.9rem;"></div>
+
+                <div id="bay-grid" class="bay-grid"></div>
+                <div id="requests-list" class="form-stack" style="margin-top:1rem;"></div>
+            </div>
+
+            <div class="sub-nav">
+                <button type="button" class="home-btn">&#8962; Back to Home</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* SINGLE-FILE DATABASE LAYER (FbiMotorsDB) */
+        const FbiMotorsDB = (() => {
+            const DB_KEY = 'fbi_motors_single_db_v1';
+            const ECOCASH_NUMBER = '0780766912';
+
+            function buildDefaultBays() {
+                const bays = [];
+                for (let i = 1; i <= 70; i++) {
+                    bays.push({ bayNumber: 'B-' + String(i).padStart(2, '0'), isVip: i <= 15 });
+                }
+                return bays;
+            }
+
+            function hashPass(str) {
+                let h = 0;
+                const s = String(str || '');
+                for (let i = 0; i < s.length; i++) {
+                    h = ((h << 5) - h) + s.charCodeAt(i);
+                    h |= 0;
+                }
+                return 'off_' + Math.abs(h).toString(16);
+            }
+
+            function getDefaultState() {
+                return {
+                    customers: [
+                        {
+                            id: 'VIP-001',
+                            fullName: 'Gangster Driver',
+                            username: 'gangster',
+                            phoneWhatsapp: '0780766912',
+                            vehicleDetails: 'Toyota Wish — AHH 0222',
+                            profilePic: null,
+                            passwordHash: 'fbi123'
+                        }
+                    ],
+                    activeSession: null,
+                    parkingBays: buildDefaultBays(),
+                    parkingSessions: [
+                        { id: 'PK-101', bayNumber: 'B-01', regPlate: 'AHH 0222', passType: 'VIP Bundle ($16/mo • No Rollover)', status: 'Parked', checkedInAt: new Date().toISOString() }
+                    ],
+                    regulars: [
+                        {
+                            id: 'REG-01',
+                            plate: 'AHH 0222',
+                            driver: 'Gangster Driver',
+                            passType: 'VIP Bundle ($16/mo • No Rollover)',
+                            preferredBay: 'B-01',
+                            awayUntil: null,
+                            absenceNote: '',
+                            bundle: {
+                                useItOrLoseIt: true,
+                                rollover: false,
+                                startedAt: new Date().toISOString(),
+                                expiresAt: new Date(Date.now() + 30 * 86400000).toISOString()
+                            }
+                        }
+                    ],
+                    serviceRequests: [
+                        { id: 'REQ-201', customerName: 'Tinashe M.', phoneWhatsapp: '0780766912', serviceType: 'repair', notes: 'Brake inspection & OBD scan', status: 'Open', createdAt: new Date().toISOString() }
+                    ],
+                    adListings: [
+                        { id: 'AD-1', businessName: 'Budiriro Auto Spares', tagline: 'Genuine brake pads, filters & suspension parts', contactPhone: '0780766912', tier: 'Home Featured Banner ($15/week)' },
+                        { id: 'AD-2', businessName: 'Chitowa Tyre & Alignment', tagline: 'Wheel balancing & tyre repairs near 1030 Chitowa Rd', contactPhone: '0780766912', tier: 'Directory Spotlight ($10/week)' }
+                    ],
+                    customerComments: [
+                        {
+                            id: 'CMT-1',
+                            author: 'Tinashe M. (Budiriro 4)',
+                            service: 'Customer Treatment & Staff',
+                            rating: '5/5 ★ VIP Treatment',
+                            text: 'They treated me like family from the gate—explained the brake fault clearly without guessing or overcharging.',
+                            date: 'Recent Visit'
+                        },
+                        {
+                            id: 'CMT-2',
+                            author: 'Rudo K. (Kombi Operator)',
+                            service: '24/7 Secure Car Park',
+                            rating: '5/5 ★ Honest & Fast',
+                            text: 'Leaving my vehicle overnight on Chitowa Rd used to stress me out. F. B. I Motors keeps it safe and organized.',
+                            date: 'Recent Visit'
+                        },
+                        {
+                            id: 'CMT-3',
+                            author: 'Blessing N. (Budiriro)',
+                            service: 'Express & Full Car Wash',
+                            rating: '4/5 ★ Solid Value',
+                            text: 'Clean wash, neat interior vacuum, and friendly crew even during busy weekend rushes.',
+                            date: 'Recent Visit'
+                        }
+                    ],
+                    ecocashPayments: []
+                };
+            }
+
+            function loadDb() {
+                try {
+                    const raw = localStorage.getItem(DB_KEY);
+                    if (!raw) {
+                        const init = getDefaultState();
+                        localStorage.setItem(DB_KEY, JSON.stringify(init));
+                        return init;
+                    }
+                    const parsed = { ...getDefaultState(), ...JSON.parse(raw) };
+                    if (!Array.isArray(parsed.parkingBays) || parsed.parkingBays.length !== 70) {
+                        parsed.parkingBays = buildDefaultBays();
+                    }
+                    return parsed;
+                } catch {
+                    return getDefaultState();
+                }
+            }
+
+            function saveDb(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+            async function resizeImageFile(file, maxSize = 240) {
+                if (!file) return null;
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+                            const canvas = document.createElement('canvas');
+                            canvas.width = Math.max(1, Math.round(img.width * scale));
+                            canvas.height = Math.max(1, Math.round(img.height * scale));
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            resolve(canvas.toDataURL('image/jpeg', 0.82));
+                        };
+                        img.src = reader.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function getAllData() { return loadDb(); }
+            function getSession() { return loadDb().activeSession; }
+
+            function setSessionMode(mode = 'guest') {
+                const db = loadDb();
+                db.activeSession = { mode, customer: null };
+                saveDb(db);
+                return db.activeSession;
+            }
+
+            function logout() {
+                const db = loadDb();
+                db.activeSession = null;
+                saveDb(db);
+            }
+
+            async function loginAccount({ identifier, password }) {
+                const db = loadDb();
+                const idClean = (identifier || '').trim().toLowerCase();
+                const match = db.customers.find(c =>
+                    (c.username && c.username.toLowerCase() === idClean) ||
+                    (c.phoneWhatsapp && c.phoneWhatsapp.toLowerCase() === idClean)
+                );
+                if (!match || match.passwordHash !== password) {
+                    return { ok: false, message: 'Account not found or wrong password. Try gangster / fbi123 or Join VIP.' };
+                }
+                db.activeSession = { mode: 'member', customer: match };
+                saveDb(db);
+                return { ok: true, session: db.activeSession };
+            }
+
+            async function registerAccount({ fullName, username, phoneWhatsapp, vehicleDetails, profilePic, password }) {
+                const db = loadDb();
+                const cleanUser = (username || '').trim().toLowerCase().replace(/^@+/, '');
+                if (db.customers.some(c => c.username.toLowerCase() === cleanUser)) {
+                    return { ok: false, message: 'That username is already taken.' };
+                }
+                const customer = {
+                    id: 'VIP-' + String(Math.floor(100 + Math.random() * 900)),
+                    fullName: (fullName || '').trim(),
+                    username: cleanUser || 'vip_member',
+                    phoneWhatsapp: (phoneWhatsapp || '').trim(),
+                    vehicleDetails: (vehicleDetails || '').trim(),
+                    profilePic: profilePic || null,
+                    passwordHash: password
+                };
+                db.customers.push(customer);
+                db.activeSession = { mode: 'member', customer };
+                saveDb(db);
+                return { ok: true, session: db.activeSession };
+            }
+
+            function addServiceRequest({ customerName, phoneWhatsapp, serviceType, notes }) {
+                const db = loadDb();
+                const rec = {
+                    id: 'REQ-' + String(Math.floor(100 + Math.random() * 900)),
+                    customerName: (customerName || '').trim(),
+                    phoneWhatsapp: (phoneWhatsapp || '').trim(),
+                    serviceType,
+                    notes: (notes || '').trim(),
+                    status: 'Open',
+                    createdAt: new Date().toISOString()
+                };
+                db.serviceRequests.unshift(rec);
+                saveDb(db);
+                return rec;
+            }
+
+            function deleteServiceRequest(id) {
+                const db = loadDb();
+                db.serviceRequests = db.serviceRequests.filter(r => r.id !== id);
+                saveDb(db);
+            }
+
+            function addBusinessAd({ businessName, tagline, contactPhone, tier }) {
+                const db = loadDb();
+                const ad = {
+                    id: 'AD-' + String(Math.floor(10 + Math.random() * 90)),
+                    businessName: (businessName || '').trim(),
+                    tagline: (tagline || '').trim(),
+                    contactPhone: (contactPhone || '').trim(),
+                    tier
+                };
+                db.adListings.push(ad);
+                saveDb(db);
+                return ad;
+            }
+
+            function deleteBusinessAd(id) {
+                const db = loadDb();
+                db.adListings = db.adListings.filter(a => a.id !== id);
+                saveDb(db);
+            }
+
+            function addCustomerComment({ author, service, rating, text }) {
+                const db = loadDb();
+                const cmt = {
+                    id: 'CMT-' + Date.now().toString().slice(-4),
+                    author: (author || '').trim(),
+                    service,
+                    rating,
+                    text: (text || '').trim(),
+                    date: new Date().toLocaleDateString()
+                };
+                db.customerComments.unshift(cmt);
+                saveDb(db);
+                return cmt;
+            }
+
+            function activateMonthlyBundle(plate, passType, days = 30) {
+                const db = loadDb();
+                const r = db.regulars.find(x => x.plate === plate);
+                if (!r) return;
+                const now = Date.now();
+                if (passType) r.passType = passType;
+                r.bundle = {
+                    useItOrLoseIt: true,
+                    rollover: false,
+                    startedAt: new Date(now).toISOString(),
+                    expiresAt: new Date(now + days * 86400000).toISOString()
+                };
+                saveDb(db);
+            }
+
+            function getBundleStatus(regular) {
+                const b = regular && regular.bundle;
+                if (!b || !b.expiresAt) return { active: false, label: 'No Bundle' };
+                const msLeft = new Date(b.expiresAt).getTime() - Date.now();
+                if (msLeft <= 0) return { active: false, label: 'EXPIRED (No Rollover)' };
+                const daysLeft = Math.ceil(msLeft / 86400000);
+                return { active: true, label: `Bundle • ${daysLeft}d left (No Rollover)` };
+            }
+
+            function setRegularAway(plate, days = 1, note = '') {
+                const db = loadDb();
+                const r = db.regulars.find(x => x.plate === plate);
+                if (!r) return;
+                r.awayUntil = new Date(Date.now() + days * 86400000).toISOString();
+                r.absenceNote = note || `Away ${days}d (No Rollover)`;
+                saveDb(db);
+            }
+
+            function clearRegularAway(plate) {
+                const db = loadDb();
+                const r = db.regulars.find(x => x.plate === plate);
+                if (!r) return;
+                r.awayUntil = null;
+                r.absenceNote = '';
+                saveDb(db);
+            }
+
+            function saveRegular({ plate, driver, passType, preferredBay = '' }) {
+                const db = loadDb();
+                const cleanPlate = (plate || '').trim().toUpperCase();
+                if (!cleanPlate) return;
+                const isBundle = (passType || '').includes('Monthly') || (passType || '').includes('VIP');
+                const bundle = isBundle ? {
+                    useItOrLoseIt: true,
+                    rollover: false,
+                    startedAt: new Date().toISOString(),
+                    expiresAt: new Date(Date.now() + 30 * 86400000).toISOString()
+                } : null;
+
+                const existing = db.regulars.find(r => r.plate === cleanPlate);
+                if (existing) {
+                    existing.driver = (driver || existing.driver).trim();
+                    existing.passType = passType || existing.passType;
+                    existing.preferredBay = (preferredBay || existing.preferredBay || '').trim().toUpperCase();
+                    if (bundle) existing.bundle = bundle;
+                } else {
+                    db.regulars.push({
+                        id: 'REG-' + Date.now().toString().slice(-4),
+                        plate: cleanPlate,
+                        driver: (driver || 'Regular').trim(),
+                        passType,
+                        preferredBay: (preferredBay || '').trim().toUpperCase(),
+                        awayUntil: null,
+                        absenceNote: '',
+                        bundle
+                    });
+                }
+                saveDb(db);
+            }
+
+            function deleteRegular(plate) {
+                const db = loadDb();
+                db.regulars = db.regulars.filter(r => r.plate !== plate);
+                saveDb(db);
+            }
+
+            function checkInCarPark({ regPlate, passType, preferredBay = null }) {
+                const db = loadDb();
+                const cleanPlate = (regPlate || '').trim().toUpperCase();
+                const isVip = (passType || '').toUpperCase().includes('VIP');
+                const occupiedBays = new Set(
+                    db.parkingSessions.filter(s => s.status === 'Parked').map(s => s.bayNumber)
+                );
+
+                const reg = db.regulars.find(r => r.plate === cleanPlate);
+                const awayDays = reg && reg.awayUntil ? (new Date(reg.awayUntil).getTime() - Date.now()) / 86400000 : 0;
+                const holdPreferred = !(awayDays >= 5);
+
+                const bay =
+                    (preferredBay ? db.parkingBays.find(b => b.bayNumber === preferredBay && !occupiedBays.has(b.bayNumber)) : null) ||
+                    (holdPreferred && reg && reg.preferredBay ? db.parkingBays.find(b => b.bayNumber === reg.preferredBay && !occupiedBays.has(b.bayNumber)) : null) ||
+                    db.parkingBays.find(b => !occupiedBays.has(b.bayNumber) && (isVip ? b.isVip : !b.isVip)) ||
+                    db.parkingBays.find(b => !occupiedBays.has(b.bayNumber));
+
+                if (!bay) return { ok: false, message: 'All 70 parking bays are currently occupied.' };
+
+                if (reg && reg.awayUntil) {
+                    reg.awayUntil = null;
+                    reg.absenceNote = '';
+                }
+
+                db.parkingSessions.push({
+                    id: 'PK-' + String(Math.floor(100 + Math.random() * 900)),
+                    bayNumber: bay.bayNumber,
+                    regPlate: cleanPlate,
+                    passType,
+                    status: 'Parked',
+                    checkedInAt: new Date().toISOString()
+                });
+                saveDb(db);
+                return { ok: true, bayNumber: bay.bayNumber };
+            }
+
+            function checkOutBay(sessionId) {
+                const db = loadDb();
+                const s = db.parkingSessions.find(x => x.id === sessionId);
+                if (s) s.status = 'Checked Out';
+                saveDb(db);
+            }
+
+            function addEcoCashPayment({ payerName, amount, currency, txRef }) {
+                const db = loadDb();
+                const rec = {
+                    id: 'ECO-' + String(Math.floor(100 + Math.random() * 900)),
+                    ecocashNumber: ECOCASH_NUMBER,
+                    payerName: (payerName || '').trim(),
+                    amount: Number(amount).toFixed(2),
+                    currency,
+                    txRef: (txRef || '').trim().toUpperCase(),
+                    createdAt: new Date().toLocaleString()
+                };
+                db.ecocashPayments.unshift(rec);
+                saveDb(db);
+                return rec;
+            }
+
+            return {
+                ECOCASH_NUMBER,
+                hashPass,
+                getAllData,
+                getSession,
+                setSessionMode,
+                logout,
+                loginAccount,
+                registerAccount,
+                resizeImageFile,
+                addServiceRequest,
+                deleteServiceRequest,
+                addBusinessAd,
+                deleteBusinessAd,
+                addCustomerComment,
+                activateMonthlyBundle,
+                getBundleStatus,
+                setRegularAway,
+                clearRegularAway,
+                saveRegular,
+                deleteRegular,
+                checkInCarPark,
+                checkOutBay,
+                addEcoCashPayment
+            };
+        })();
+
+        const ADMIN_PIN_HASH = FbiMotorsDB.hashPass('1030');
+        const KEEP_LOGGED_KEY = 'fbi_keep_logged_in';
+        const MY_WHATSAPP_NUMBER = '263780766912';
+
+        /* CUSTOM FULL-PAGE BACKGROUND PHOTO */
+        const PAGE_BG_KEY = 'fbi_custom_page_bg_v1';
+        function applySavedPageBg() {
+            const saved = localStorage.getItem(PAGE_BG_KEY);
+            const layer = document.getElementById('garage-bg-layer');
+            if (!layer) return;
+            if (saved) {
+                layer.style.setProperty('--custom-page-bg', `url("${saved}")`);
+            } else {
+                layer.style.removeProperty('--custom-page-bg');
+            }
+        }
+        function setPageBgStatus(msg) {
+            document.querySelectorAll('.page-bg-status').forEach(el => { el.textContent = msg; });
+        }
+        document.querySelectorAll('.page-bg-upload').forEach(input => {
+            input.addEventListener('change', async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const dataUrl = await FbiMotorsDB.resizeImageFile(file, 1280);
+                if (!dataUrl) return;
+                try {
+                    localStorage.setItem(PAGE_BG_KEY, dataUrl);
+                    applySavedPageBg();
+                    setPageBgStatus('Background updated (saved offline).');
+                } catch {
+                    setPageBgStatus('Image too large for offline storage—try a smaller photo.');
+                }
+            });
+        });
+        document.querySelectorAll('.page-bg-reset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                localStorage.removeItem(PAGE_BG_KEY);
+                applySavedPageBg();
+                setPageBgStatus('Reset to garage default.');
+            });
+        });
+        applySavedPageBg();
+
+        /* SINGLE-BUTTON LANGUAGE CYCLE ON LOGIN PAGE (en-US, en-GB, sn, nd) */
+        const LANG_KEY = 'fbi_lang_v1';
+        const LANG_ORDER = [
+            { code: 'en-US', label: 'EN (US)' },
+            { code: 'en-GB', label: 'EN (UK)' },
+            { code: 'sn', label: 'ChiShona' },
+            { code: 'nd', label: 'IsiNdebele' }
+        ];
+        const I18N = {
+            'en-US': {
+                heroTitle: 'Precision Mechanics. 24/7 Parking. Spotless Detailing.',
+                bundleNote: 'Monthly ($20/mo) & VIP ($16/mo) act as 30-day airtime-style bundles: unused days from a 1-day or 1-week absence expire with no rollover.'
+            },
+            'en-GB': {
+                heroTitle: 'Precision Mechanics. 24/7 Parking. Spotless Detailing.',
+                bundleNote: 'Monthly ($20/mo) & VIP ($16/mo) act as 30-day airtime-style bundles: unused days from a 1-day or 1-week absence expire with no rollover.'
+            },
+            'sn': {
+                heroTitle: 'Kugadzirisa Mota. Kupaka 24/7. Kugeza Zvakachena.',
+                bundleNote: 'Bundle remwedzi ($20) neVIP ($16) rinoshanda seairtime: mazuva 30 chete, ukasashandisa haapfuurire kumwedzi unotevera.'
+            },
+            'nd': {
+                heroTitle: 'Ukulungisa Imota. Ukupaka 24/7. Ukugeza Okucacileyo.',
+                bundleNote: 'I-bundle yenyanga ($20) leVIP ($16) injenge-airtime: insuku ezingu-30 kuphela, ungayisebenzisi iyaphela, akukho rollover.'
+            }
+        };
+
+        function getSavedLangCode() {
+            const saved = localStorage.getItem(LANG_KEY);
+            return LANG_ORDER.some(x => x.code === saved) ? saved : 'en-US';
+        }
+
+        function applyLanguage() {
+            const code = getSavedLangCode();
+            const meta = LANG_ORDER.find(x => x.code === code) || LANG_ORDER[0];
+            const btn = document.getElementById('login-lang-btn');
+            if (btn) btn.textContent = `Lang: ${meta.label}`;
+
+            const dict = I18N[code] || I18N['en-US'];
+            const hero = document.querySelector('.hero-title');
+            if (hero) hero.textContent = dict.heroTitle;
+            const bundleNote = document.getElementById('park-bundle-note');
+            if (bundleNote) bundleNote.textContent = dict.bundleNote;
+        }
+
+        document.getElementById('login-lang-btn')?.addEventListener('click', () => {
+            const current = getSavedLangCode();
+            const idx = LANG_ORDER.findIndex(x => x.code === current);
+            const next = LANG_ORDER[(idx + 1) % LANG_ORDER.length];
+            localStorage.setItem(LANG_KEY, next.code);
+            applyLanguage();
+        });
+        applyLanguage();
+
+        /* 4-ADMIN DUTY CONSOLE & BOOK-STYLE LEDGER */
+        const DUTY_KEY = 'fbi_duty_console_v1';
+        const ADMIN_ROSTER = [
+            { id: 'ADM-1', name: 'Admin 1', pin: '1101' },
+            { id: 'ADM-2', name: 'Admin 2', pin: '1102' },
+            { id: 'ADM-3', name: 'Admin 3', pin: '1103' },
+            { id: 'ADM-4', name: 'Admin 4', pin: '1104' }
+        ];
+        let activeLedgerFilter = 'all';
+
+        function loadDutyState() {
+            try {
+                return JSON.parse(localStorage.getItem(DUTY_KEY)) || { onDuty: null, shifts: [], ledger: [] };
+            } catch {
+                return { onDuty: null, shifts: [], ledger: [] };
+            }
+        }
+        function saveDutyState(state) { localStorage.setItem(DUTY_KEY, JSON.stringify(state)); }
+        function formatTimeNow() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+
+        function populateRosterSelect() {
+            const sel = document.getElementById('duty-admin-select');
+            if (!sel) return;
+            sel.innerHTML = ADMIN_ROSTER.map(a => `<option value="${a.id}">${a.name} (${a.id})</option>`).join('');
+        }
+
+        function clockInAdmin() {
+            const id = document.getElementById('duty-admin-select').value;
+            const pin = document.getElementById('duty-admin-pin').value.trim();
+            const admin = ADMIN_ROSTER.find(a => a.id === id);
+            if (!admin || admin.pin !== pin) {
+                alert('Invalid admin PIN for ' + (admin ? admin.name : id));
+                return;
+            }
+            const st = loadDutyState();
+            const nowIso = new Date().toISOString();
+            if (st.onDuty && st.onDuty.id !== admin.id) {
+                const prev = st.shifts.find(s => s.id === st.onDuty.shiftId && !s.clockOut);
+                if (prev) prev.clockOut = nowIso;
+            }
+            const shiftId = 'SHF-' + Date.now().toString().slice(-5);
+            st.onDuty = { id: admin.id, name: admin.name, shiftId, clockIn: nowIso };
+            st.shifts.unshift({ shiftId, id: admin.id, name: admin.name, clockIn: nowIso, clockOut: null });
+            saveDutyState(st);
+            document.getElementById('duty-admin-pin').value = '';
+            renderDutyConsole();
+        }
+
+        function clockOutAdmin() {
+            const st = loadDutyState();
+            if (!st.onDuty) return;
+            const shift = st.shifts.find(s => s.shiftId === st.onDuty.shiftId);
+            if (shift) shift.clockOut = new Date().toISOString();
+            st.onDuty = null;
+            saveDutyState(st);
+            renderDutyConsole();
+        }
+
+        function appendOpsEntry({ dept, plate, detail, amount, status }) {
+            const st = loadDutyState();
+            const dutyName = st.onDuty ? st.onDuty.name : 'Unassigned';
+            st.ledger.unshift({
+                id: 'LOG-' + Date.now().toString().slice(-5),
+                time: formatTimeNow(),
+                operator: dutyName,
+                dept,
+                plate: plate.trim().toUpperCase(),
+                detail: detail.trim(),
+                amount: (amount || '-').trim(),
+                status
+            });
+            saveDutyState(st);
+            renderDutyConsole();
+        }
+
+        function toggleLedgerStatus(id) {
+            const st = loadDutyState();
+            const row = st.ledger.find(r => r.id === id);
+            if (!row) return;
+            row.status = row.status === 'Completed / Paid' ? 'In Progress' : 'Completed / Paid';
+            saveDutyState(st);
+            renderDutyConsole();
+        }
+
+        function renderDutyConsole() {
+            const st = loadDutyState();
+            const pill = document.getElementById('duty-status-pill');
+            const meta = document.getElementById('duty-clock-meta');
+            if (pill && meta) {
+                if (st.onDuty) {
+                    pill.textContent = `ON DUTY: ${st.onDuty.name}`;
+                    pill.classList.remove('off');
+                    meta.textContent = `Clocked in at ${new Date(st.onDuty.clockIn).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+                } else {
+                    pill.textContent = 'OFF DUTY';
+                    pill.classList.add('off');
+                    meta.textContent = 'Clock in above so every bay, wash & repair log has your name';
+                }
+            }
+
+            const query = (document.getElementById('ledger-search')?.value || '').trim().toLowerCase();
+            const rows = st.ledger.filter(r => {
+                const deptOk = activeLedgerFilter === 'all' || r.dept === activeLedgerFilter;
+                const textOk = !query || `${r.plate} ${r.operator} ${r.detail} ${r.amount}`.toLowerCase().includes(query);
+                return deptOk && textOk;
+            });
+
+            const tbody = document.getElementById('ops-book-tbody');
+            if (tbody) {
+                tbody.innerHTML = rows.length === 0
+                    ? '<tr><td colspan="8" style="color:var(--text-muted);">No log entries match this view.</td></tr>'
+                    : rows.map(r => {
+                        const badgeClass = r.dept === 'park' ? 'dept-park' : r.dept === 'wash' ? 'dept-wash' : 'dept-repair';
+                        const deptLabel = r.dept === 'park' ? 'Car Park' : r.dept === 'wash' ? 'Car Wash' : 'Repair';
+                        return `
+                            <tr>
+                                <td>${r.time}</td>
+                                <td><strong>${r.operator}</strong></td>
+                                <td><span class="dept-tag ${badgeClass}">${deptLabel}</span></td>
+                                <td><strong>${r.plate}</strong></td>
+                                <td>${r.detail}</td>
+                                <td>${r.amount}</td>
+                                <td>${r.status}</td>
+                                <td><button type="button" class="btn-small" onclick="toggleLedgerStatus('${r.id}')">Toggle Done</button></td>
+                            </tr>
+                        `;
+                    }).join('');
+            }
+
+            const shiftsEl = document.getElementById('duty-shifts-list');
+            if (shiftsEl) {
+                shiftsEl.innerHTML = st.shifts.slice(0, 8).map(s => {
+                    const inStr = new Date(s.clockIn).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+                    const outStr = s.clockOut ? new Date(s.clockOut).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : 'Active Now';
+                    return `<div class="comment-item" style="border-left-color:var(--accent-cyan);"><div><strong>${s.name}</strong> (${s.id}) &bull; In: ${inStr} &rarr; Out: ${outStr}</div></div>`;
+                }).join('') || '<p style="color:var(--text-muted); font-size:0.82rem;">No shifts recorded yet.</p>';
+            }
+        }
+
+        populateRosterSelect();
+        document.getElementById('duty-clock-in-btn')?.addEventListener('click', clockInAdmin);
+        document.getElementById('duty-clock-out-btn')?.addEventListener('click', clockOutAdmin);
+        document.getElementById('ledger-search')?.addEventListener('input', renderDutyConsole);
+
+        document.querySelectorAll('[data-ledger-filter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeLedgerFilter = btn.getAttribute('data-ledger-filter');
+                document.querySelectorAll('[data-ledger-filter]').forEach(b => b.classList.toggle('active', b === btn));
+                renderDutyConsole();
+            });
+        });
+
+        document.getElementById('fast-ops-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const st = loadDutyState();
+            if (!st.onDuty && !confirm('No admin is clocked in. Save entry as Unassigned?')) return;
+
+            const dept = document.getElementById('ops-dept').value;
+            const plate = document.getElementById('ops-plate').value;
+            const detail = document.getElementById('ops-detail').value;
+            const amount = document.getElementById('ops-amount').value;
+            const status = document.getElementById('ops-status').value;
+
+            if (dept === 'park' && status.startsWith('Active')) {
+                const preferredBay = /^B-\d{2}$/i.test(detail.trim()) ? detail.trim().toUpperCase() : null;
+                FbiMotorsDB.checkInCarPark({
+                    regPlate: plate,
+                    passType: amount.includes('20') ? 'Monthly Bundle ($20/mo • No Rollover)' : amount.includes('16') ? 'VIP Bundle ($16/mo • No Rollover)' : 'Daily ($1/12h)',
+                    preferredBay
+                });
+                refreshViews();
+            }
+
+            appendOpsEntry({ dept, plate, detail, amount, status });
+            e.target.reset();
+        });
+
+        /* AUTH, NAVIGATION & VIEWS */
+        function isAdminSession() { const s = FbiMotorsDB.getSession(); return !!(s && s.mode === 'admin'); }
+        function canAccessStaffConsole() { const s = FbiMotorsDB.getSession(); return !!(s && (s.mode === 'member' || s.mode === 'admin')); }
+
+        function renderComments() {
+            const listEl = document.getElementById('customer-comments-list');
+            if (!listEl) return;
+            const comments = FbiMotorsDB.getAllData().customerComments || [];
+            listEl.innerHTML = comments.map((c, idx) => `
+                <div class="comment-item ${idx === 0 ? 'vip-review' : ''}">
+                    <div>
+                        <div class="comment-head">
+                            <strong>${c.author} &bull; <span style="color:var(--accent-cyan);">${c.service}</span></strong>
+                            <span class="comment-rating">${c.rating}</span>
+                        </div>
+                        <p style="font-size:0.88rem; color:var(--text-main);">${c.text}</p>
+                        <span style="font-size:0.72rem; color:var(--text-muted);">${c.date}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('customer-comment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            FbiMotorsDB.addCustomerComment({
+                author: document.getElementById('comment-author').value,
+                service: document.getElementById('comment-service').value,
+                rating: document.getElementById('comment-rating').value,
+                text: document.getElementById('comment-text').value
+            });
+            e.target.reset();
+            renderComments();
+        });
+
+        let motionEnabled = true;
+        const motionBtn = document.getElementById('toggle-drift-btn');
+        function setMotionState(isOn) {
+            motionEnabled = isOn;
+            document.querySelectorAll('.drift-a, .drift-b').forEach(el => { el.style.animationPlayState = isOn ? 'running' : 'paused'; });
+            motionBtn.innerHTML = isOn ? '&#10003;' : '&#8764;';
+            motionBtn.classList.toggle('is-on', isOn);
+            motionBtn.classList.toggle('is-off', !isOn);
+            motionBtn.setAttribute('aria-pressed', String(isOn));
+        }
+        motionBtn.addEventListener('click', () => setMotionState(!motionEnabled));
+
+        let shuffleEnabled = true;
+        const shuffleBtn = document.getElementById('shuffle-tiles-btn');
+        function setShuffleState(isOn) {
+            shuffleEnabled = isOn;
+            shuffleBtn.innerHTML = isOn ? '&#10003;' : '&#8644;';
+            shuffleBtn.classList.toggle('is-on', isOn);
+            shuffleBtn.classList.toggle('is-off', !isOn);
+            shuffleBtn.setAttribute('aria-pressed', String(isOn));
+        }
+        shuffleBtn.addEventListener('click', () => {
+            const nextState = !shuffleEnabled;
+            setShuffleState(nextState);
+            if (!nextState) return;
+            const grid = document.getElementById('bento-main-grid');
+            const tiles = Array.from(grid.children);
+            for (let i = tiles.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                grid.appendChild(tiles[j]);
+                tiles.splice(j, 1, tiles[i]);
+            }
+        });
+
+        document.querySelectorAll('[data-toggle-booking]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const boxId = btn.getAttribute('data-toggle-booking');
+                const targetBox = document.getElementById(boxId);
+                document.querySelectorAll('.inline-service-booking-box').forEach(box => { if (box.id !== boxId) box.classList.add('hidden-content'); });
+                targetBox.classList.toggle('hidden-content');
+                prefillServiceForms();
+            });
+        });
+
+        function prefillServiceForms() {
+            const sess = FbiMotorsDB.getSession();
+            if (sess && sess.mode === 'member' && sess.customer) {
+                document.querySelectorAll('.service-specific-form').forEach(form => {
+                    const nameInput = form.querySelector('.svc-name');
+                    const phoneInput = form.querySelector('.svc-phone');
+                    if (nameInput && !nameInput.value) nameInput.value = sess.customer.fullName || '';
+                    if (phoneInput && !phoneInput.value) phoneInput.value = sess.customer.phoneWhatsapp || '';
+                });
+            }
+        }
+
+        document.querySelectorAll('.service-specific-form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!canAccessStaffConsole()) {
+                    alert('Please login or create a VIP account first to book a service.');
+                    showLoginFirst();
+                    return;
+                }
+                const serviceKey = form.getAttribute('data-service-key');
+                const serviceLabel = form.getAttribute('data-service-label');
+                const name = form.querySelector('.svc-name').value;
+                const phone = form.querySelector('.svc-phone').value;
+                const passSelect = form.querySelector('.svc-pass');
+                const notesInput = form.querySelector('.svc-notes');
+                const combinedNotes = [passSelect ? `Option: ${passSelect.value}` : '', notesInput ? notesInput.value : ''].filter(Boolean).join(' | ');
+                const rec = FbiMotorsDB.addServiceRequest({ customerName: name, phoneWhatsapp: phone, serviceType: serviceKey, notes: combinedNotes });
+                form.querySelector('.svc-status').textContent = `Booked ${serviceLabel} (#${rec.id})! Saved to database.`;
+                if (notesInput) notesInput.value = '';
+                refreshViews();
+            });
+        });
+
+        function updateEcoWhatsAppLink() {
+            const payer = document.getElementById('eco-payer-name').value.trim() || 'Customer';
+            const amt = document.getElementById('eco-amount').value.trim() || '0';
+            const cur = document.getElementById('eco-currency').value;
+            const ref = document.getElementById('eco-tx-ref').value.trim() || 'Pending Ref';
+            const msg = encodeURIComponent(`EcoCash Payment Notice:\nPayer: ${payer}\nEcoCash Number: ${FbiMotorsDB.ECOCASH_NUMBER}\nAmount: ${cur} ${amt}\nRef: ${ref}`);
+            document.getElementById('eco-wa-confirm-link').href = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${msg}`;
+        }
+
+        ['eco-payer-name', 'eco-amount', 'eco-currency', 'eco-tx-ref'].forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', updateEcoWhatsAppLink);
+            el.addEventListener('change', updateEcoWhatsAppLink);
+        });
+
+        document.getElementById('eco-copy-btn').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(FbiMotorsDB.ECOCASH_NUMBER);
+                document.getElementById('eco-pay-status').textContent = `Copied EcoCash ${FbiMotorsDB.ECOCASH_NUMBER}. Dial *151# to pay.`;
+            } catch {
+                document.getElementById('eco-pay-status').textContent = `EcoCash Number: ${FbiMotorsDB.ECOCASH_NUMBER}`;
+            }
+        });
+
+        document.getElementById('ecocash-payment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rec = FbiMotorsDB.addEcoCashPayment({
+                payerName: document.getElementById('eco-payer-name').value,
+                amount: document.getElementById('eco-amount').value,
+                currency: document.getElementById('eco-currency').value,
+                txRef: document.getElementById('eco-tx-ref').value
+            });
+            document.getElementById('eco-pay-status').textContent = `Saved ${rec.id}: ${rec.currency} ${rec.amount} to EcoCash ${rec.ecocashNumber} (Ref: ${rec.txRef}).`;
+            updateEcoWhatsAppLink();
+            refreshViews();
+        });
+
+        const authGate = document.getElementById('auth-gate');
+        const appShell = document.getElementById('app-shell');
+        const gateStatus = document.getElementById('gate-status');
+        const gateLoginForm = document.getElementById('gate-login-form');
+        const gateRegisterForm = document.getElementById('gate-register-form');
+
+        document.getElementById('tab-login').addEventListener('click', () => {
+            document.getElementById('tab-login').classList.add('active');
+            document.getElementById('tab-register').classList.remove('active');
+            gateLoginForm.classList.remove('hidden-content');
+            gateRegisterForm.classList.add('hidden-content');
+        });
+        document.getElementById('tab-register').addEventListener('click', () => {
+            document.getElementById('tab-register').classList.add('active');
+            document.getElementById('tab-login').classList.remove('active');
+            gateRegisterForm.classList.remove('hidden-content');
+            gateLoginForm.classList.add('hidden-content');
+        });
+
+        function showLoginFirst() {
+            appShell.classList.add('hidden-content');
+            authGate.classList.remove('hidden-content');
+            gateStatus.textContent = '';
+            applyLanguage();
+        }
+
+        function syncTopIdentityBox(session) {
+            const badge = document.getElementById('session-badge');
+            const subtag = document.getElementById('session-subtag');
+            const avatarImg = document.getElementById('header-avatar-img');
+            const avatarInitial = document.getElementById('header-avatar-initial');
+
+            if (session && session.mode === 'admin') {
+                badge.textContent = 'ADMIN'; subtag.textContent = 'Full Control';
+                avatarImg.classList.add('hidden-content'); avatarInitial.textContent = 'A'; avatarInitial.classList.remove('hidden-content');
+            } else if (session && session.mode === 'member' && session.customer) {
+                badge.textContent = session.customer.username ? `@${session.customer.username}` : session.customer.fullName;
+                subtag.textContent = session.customer.id || 'VIP Member';
+                avatarInitial.textContent = (session.customer.fullName || 'V').charAt(0).toUpperCase();
+                if (session.customer.profilePic) {
+                    avatarImg.src = session.customer.profilePic; avatarImg.classList.remove('hidden-content'); avatarInitial.classList.add('hidden-content');
+                } else {
+                    avatarImg.classList.add('hidden-content'); avatarInitial.classList.remove('hidden-content');
+                }
+            } else {
+                badge.textContent = 'Guest'; subtag.textContent = 'Visitor';
+                avatarImg.classList.add('hidden-content'); avatarInitial.textContent = 'G'; avatarInitial.classList.remove('hidden-content');
+            }
+        }
+
+        function enterHomePage(session) {
+            authGate.classList.add('hidden-content');
+            appShell.classList.remove('hidden-content');
+
+            const notice = document.getElementById('access-notice');
+            const vipNav = document.getElementById('vip-nav-dropdown');
+            syncTopIdentityBox(session);
+
+            if (session && session.mode === 'admin') {
+                notice.textContent = 'ADMIN MODE: Full access to 4-admin duty book, 70-bay check-in/out, regulars, tickets, and ad removal.';
+                vipNav.classList.remove('hidden-content');
+            } else if (session && session.mode === 'member') {
+                notice.textContent = 'Verified VIP Access: Open any service to book directly with its green button.';
+                vipNav.classList.remove('hidden-content');
+                prefillServiceForms();
+            } else {
+                notice.textContent = 'Guest Mode: Browse services & comments. Login or create a VIP account to book services.';
+                vipNav.classList.add('hidden-content');
+            }
+
+            showHomeOnly();
+            refreshViews();
+            updateConnectivityMode();
+        }
+
+        function showHomeOnly() {
+            document.getElementById('home').classList.remove('hidden-content');
+            document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden-content'));
+            document.querySelectorAll('.inline-service-booking-box').forEach(box => box.classList.add('hidden-content'));
+            document.querySelectorAll('.bento-tile.hidden-content').forEach(c => c.classList.remove('hidden-content'));
+            renderComments();
+            applyLanguage();
+        }
+
+        function openSubView(sectionId, cardId) {
+            document.getElementById('home').classList.add('hidden-content');
+            document.querySelectorAll('.inline-service-booking-box').forEach(box => box.classList.add('hidden-content'));
+            document.querySelectorAll('.page-section').forEach(s => s.classList.toggle('hidden-content', s.id !== sectionId));
+            document.querySelectorAll(`#${sectionId} .bento-tile`).forEach(tile => tile.classList.toggle('hidden-content', cardId && tile.id !== cardId));
+            refreshViews();
+            applyLanguage();
+        }
+
+        gateLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const keepLoggedIn = document.getElementById('keep-logged-in').checked;
+            const res = await FbiMotorsDB.loginAccount({ identifier: document.getElementById('gate-login-identifier').value, password: document.getElementById('gate-login-pass').value });
+            if (!res.ok) { gateStatus.textContent = res.message; return; }
+            localStorage.setItem(KEEP_LOGGED_KEY, keepLoggedIn ? 'true' : 'false');
+            gateLoginForm.reset();
+            enterHomePage(res.session);
+        });
+
+        gateRegisterForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const picFile = document.getElementById('gate-reg-pic').files[0];
+            const profilePic = await FbiMotorsDB.resizeImageFile(picFile, 240);
+            const keepLoggedIn = document.getElementById('reg-keep-logged-in').checked;
+            const res = await FbiMotorsDB.registerAccount({
+                fullName: document.getElementById('gate-reg-name').value,
+                username: document.getElementById('gate-reg-username').value,
+                phoneWhatsapp: document.getElementById('gate-reg-phone').value,
+                vehicleDetails: document.getElementById('gate-reg-vehicle').value,
+                profilePic,
+                password: document.getElementById('gate-reg-pass').value
+            });
+            if (!res.ok) { gateStatus.textContent = res.message; return; }
+            localStorage.setItem(KEEP_LOGGED_KEY, keepLoggedIn ? 'true' : 'false');
+            gateRegisterForm.reset();
+            enterHomePage(res.session);
+        });
+
+        document.getElementById('continue-guest-btn').addEventListener('click', () => enterHomePage(FbiMotorsDB.setSessionMode('guest')));
+        document.getElementById('btn-admin-login').addEventListener('click', () => {
+            const pin = prompt('Enter Admin PIN:');
+            if (!pin) return;
+            if (FbiMotorsDB.hashPass(pin.trim()) !== ADMIN_PIN_HASH) { gateStatus.textContent = 'Invalid Admin PIN.'; return; }
+            gateStatus.textContent = '';
+            enterHomePage(FbiMotorsDB.setSessionMode('admin'));
+        });
+
+        document.getElementById('switch-account-btn').addEventListener('click', () => {
+            localStorage.removeItem(KEEP_LOGGED_KEY);
+            FbiMotorsDB.logout();
+            syncTopIdentityBox(null);
+            showLoginFirst();
+        });
+
+        document.querySelectorAll('.dropdown-btn').forEach(btn => {
+            if (btn.tagName === 'BUTTON') {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const parent = btn.closest('.dropdown');
+                    document.querySelectorAll('.dropdown').forEach(d => { if (d !== parent) d.classList.remove('open'); });
+                    parent.classList.toggle('open');
+                });
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
+            const trigger = e.target.closest('[data-card]');
+            if (trigger) {
+                e.preventDefault();
+                const needsStaff = trigger.getAttribute('data-requires-staff') === 'true';
+                if (needsStaff && !canAccessStaffConsole()) {
+                    alert('Please login as VIP or Admin first to access your VIP profile & logs.');
+                    showLoginFirst();
+                    return;
+                }
+                openSubView(trigger.getAttribute('data-section'), trigger.getAttribute('data-card'));
+            }
+            if (e.target.closest('.home-btn')) showHomeOnly();
+        });
+
+        document.getElementById('business-ad-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ad = FbiMotorsDB.addBusinessAd({
+                businessName: document.getElementById('ad-biz-name').value,
+                tagline: document.getElementById('ad-biz-tagline').value,
+                contactPhone: document.getElementById('ad-biz-phone').value,
+                tier: document.getElementById('ad-biz-tier').value
+            });
+            document.getElementById('ad-form-status').textContent = `Published Ad #${ad.id} for ${ad.businessName}!`;
+            e.target.reset();
+            refreshViews();
+        });
+
+        document.getElementById('carpark-checkin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const plate = document.getElementById('park-plate').value;
+            const driver = document.getElementById('park-driver').value;
+            const passType = document.getElementById('park-pass').value;
+            const saveReg = document.getElementById('park-save-regular').checked;
+            const res = FbiMotorsDB.checkInCarPark({ regPlate: plate, passType });
+            if (!res.ok) return alert(res.message);
+            if (saveReg) FbiMotorsDB.saveRegular({ plate, driver, passType, preferredBay: res.bayNumber });
+            e.target.reset();
+            refreshViews();
+        });
+
+        function quickCheckInRegular(plate) {
+            const r = FbiMotorsDB.getAllData().regulars.find(x => x.plate === plate);
+            if (!r) return;
+            const res = FbiMotorsDB.checkInCarPark({ regPlate: r.plate, passType: r.passType, preferredBay: r.preferredBay || null });
+            if (!res.ok) alert(res.message);
+            refreshViews();
+        }
+
+        function tapBay(bayNumber) {
+            const data = FbiMotorsDB.getAllData();
+            const active = data.parkingSessions.find(s => s.bayNumber === bayNumber && s.status === 'Parked');
+            if (active) {
+                if (confirm(`Check out ${active.regPlate} from ${bayNumber}?`)) {
+                    FbiMotorsDB.checkOutBay(active.id);
+                    refreshViews();
+                }
+            } else {
+                const plate = prompt(`Enter Vehicle Reg Plate for ${bayNumber}:`);
+                if (plate && plate.trim()) {
+                    const isVip = parseInt(bayNumber.split('-')[1], 10) <= 15;
+                    FbiMotorsDB.checkInCarPark({
+                        regPlate: plate,
+                        passType: isVip ? 'VIP Bundle ($16/mo • No Rollover)' : 'Daily ($1/12h)',
+                        preferredBay: bayNumber
+                    });
+                    refreshViews();
+                }
+            }
+        }
+
+        function refreshViews() {
+            const data = FbiMotorsDB.getAllData();
+            const admin = isAdminSession();
+            const activeParked = data.parkingSessions.filter(s => s.status === 'Parked');
+            const openTickets = data.serviceRequests.filter(r => r.status !== 'Completed');
+
+            document.getElementById('bento-kpi-park').textContent = `${activeParked.length} / 70 Bays`;
+            document.getElementById('bento-kpi-tickets').textContent = `${openTickets.length} open service tickets`;
+
+            const adsEl = document.getElementById('home-featured-ads');
+            adsEl.innerHTML = (data.adListings || []).slice(-2).map(ad => `
+                <div class="comment-item" style="border-left-color:var(--accent-cyan);">
+                    <div>
+                        <strong>${ad.businessName}</strong>
+                        <p style="font-size:0.84rem; color:var(--text-muted);">${ad.tagline}</p>
+                        <span style="font-size:0.75rem; color:var(--accent-gold);">Tel: ${ad.contactPhone}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const adsManageEl = document.getElementById('ads-manage-list');
+            if (adsManageEl) {
+                adsManageEl.innerHTML = (data.adListings || []).map(ad => `
+                    <div class="comment-item" style="border-left-color:var(--accent-gold);">
+                        <div>
+                            <strong>${ad.businessName}</strong> <span style="color:var(--accent-cyan); font-size:0.78rem;">(${ad.tier})</span>
+                            <p style="font-size:0.82rem; color:var(--text-muted);">${ad.tagline} &bull; Tel: ${ad.contactPhone}</p>
+                        </div>
+                        ${admin ? `<button type="button" class="btn-small" onclick="FbiMotorsDB.deleteBusinessAd('${ad.id}'); refreshViews();">Remove</button>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            const ecoLogsEl = document.getElementById('recent-ecocash-logs');
+            if (ecoLogsEl) {
+                ecoLogsEl.innerHTML = (data.ecocashPayments || []).slice(0, 4).map(p => `
+                    <div class="comment-item" style="border-left-color:var(--accent-gold);">
+                        <div>
+                            <strong>${p.id} &bull; ${p.currency} ${p.amount} &bull; Ref: ${p.txRef}</strong>
+                            <p style="font-size:0.82rem; color:var(--text-muted);">Payer: ${p.payerName} &rarr; EcoCash ${p.ecocashNumber} (${p.createdAt})</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const vipEl = document.getElementById('vip-profile-details');
+            if (data.activeSession && data.activeSession.mode === 'member') {
+                const m = data.activeSession.customer;
+                vipEl.innerHTML = `<p><strong>ID:</strong> ${m.id} &bull; <strong>@${m.username}</strong> &bull; ${m.fullName} (${m.phoneWhatsapp})</p>`;
+            } else if (admin) {
+                vipEl.innerHTML = `<p><strong>ADMIN SESSION</strong> — Full garage management enabled.</p>`;
+            }
+
+            const regEl = document.getElementById('regulars-list');
+            if (regEl) {
+                const regs = data.regulars || [];
+                regEl.innerHTML = regs.length === 0
+                    ? '<p style="color:var(--text-muted); font-size:0.84rem;">No regulars saved yet. Check in a car with the checkbox ticked.</p>'
+                    : regs.map(r => {
+                        const parked = activeParked.find(s => s.regPlate === r.plate);
+                        const isAway = r.awayUntil && new Date(r.awayUntil) > new Date();
+                        const bStatus = FbiMotorsDB.getBundleStatus(r);
+                        return `
+                            <div class="comment-item" style="border-left-color:var(--accent-gold);">
+                                <div>
+                                    <strong>${r.plate}</strong> — ${r.driver}
+                                    <span style="font-size:0.78rem; color:var(--accent-cyan);">(${r.passType}${r.preferredBay ? ' • ' + r.preferredBay : ''})</span>
+                                    <div style="font-size:0.74rem; color:var(--accent-gold); margin-top:0.2rem;">
+                                        ${bStatus.label}${isAway ? ` • ${r.absenceNote}` : ''}
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                                    ${parked
+                                        ? `<button type="button" class="btn-small" onclick="if(confirm('Check out ${r.plate}?')){FbiMotorsDB.checkOutBay('${parked.id}'); refreshViews();}">Check Out (${parked.bayNumber})</button>`
+                                        : `<button type="button" class="btn-small gold" onclick="quickCheckInRegular('${r.plate}')">Check In</button>`
+                                    }
+                                    ${isAway
+                                        ? `<button type="button" class="btn-small" onclick="FbiMotorsDB.clearRegularAway('${r.plate}'); refreshViews();">Back</button>`
+                                        : `<button type="button" class="btn-small" onclick="FbiMotorsDB.setRegularAway('${r.plate}', 7, 'Away 7d (No Rollover)'); refreshViews();">Away 7d</button>`
+                                    }
+                                    <button type="button" class="btn-small" onclick="FbiMotorsDB.activateMonthlyBundle('${r.plate}', '${r.passType}', 30); refreshViews();">Renew 30d</button>
+                                    ${admin ? `<button type="button" class="btn-small" onclick="FbiMotorsDB.deleteRegular('${r.plate}'); refreshViews();">Remove</button>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+            }
+
+            const bayGrid = document.getElementById('bay-grid');
+            if (bayGrid) {
+                const heldBays = new Set(
+                    (data.regulars || [])
+                        .filter(r => r.preferredBay && r.awayUntil && new Date(r.awayUntil) > new Date())
+                        .map(r => r.preferredBay)
+                );
+                bayGrid.innerHTML = data.parkingBays.map(b => {
+                    const p = activeParked.find(s => s.bayNumber === b.bayNumber);
+                    const cls = p ? 'bay-occ' : (heldBays.has(b.bayNumber) ? 'bay-hold' : (b.isVip ? 'bay-vip' : 'bay-free'));
+                    const sub = p ? p.regPlate : (heldBays.has(b.bayNumber) ? 'AWAY' : 'OPEN');
+                    return `<div class="bay-box ${cls}" onclick="tapBay('${b.bayNumber}')">${b.bayNumber}<br><small>${sub}</small></div>`;
+                }).join('');
+            }
+
+            const reqList = document.getElementById('requests-list');
+            if (reqList) {
+                reqList.innerHTML = (data.serviceRequests || []).map(r => `
+                    <div class="comment-item" style="border-left-color:var(--accent-cyan);">
+                        <div>
+                            <strong>#${r.id} — ${r.customerName}</strong> (${r.serviceType})
+                            <p style="font-size:0.82rem; color:var(--text-muted);">${r.notes || ''} &bull; ${r.status}</p>
+                        </div>
+                        ${admin ? `<button type="button" class="btn-small" onclick="FbiMotorsDB.deleteServiceRequest('${r.id}'); refreshViews();">Delete</button>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            renderDutyConsole();
+        }
+
+        function updateConnectivityMode() {
+            const online = navigator.onLine;
+            document.querySelectorAll('.online-only').forEach(el => el.classList.toggle('hidden-content', !online));
+            document.querySelectorAll('.offline-fallback').forEach(el => el.classList.toggle('hidden-content', online));
+            const dot = document.getElementById('net-status-dot');
+            const box = document.getElementById('top-identity-box');
+            if (dot) dot.classList.toggle('is-offline', !online);
+            if (box) box.title = online ? 'Status: Online' : 'Status: Offline';
+        }
+
+        window.addEventListener('online', updateConnectivityMode);
+        window.addEventListener('offline', updateConnectivityMode);
+        window.addEventListener('load', updateConnectivityMode);
+
+        renderComments();
+        const savedSession = FbiMotorsDB.getSession();
+        if (localStorage.getItem(KEEP_LOGGED_KEY) === 'true' && savedSession && (savedSession.mode === 'member' || savedSession.mode === 'admin')) {
+            enterHomePage(savedSession);
+        } else {
+            showLoginFirst();
+        }
+    </script>
+</body>
+</html>
+e="viewport" content="width=device-width, initial-scale=1.0">
     <title>F. B. I Motors Premium Garage</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e60019">
