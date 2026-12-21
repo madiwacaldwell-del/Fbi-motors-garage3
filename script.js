@@ -1,4 +1,3 @@
-
 :root {
     --bg-void: #07090f;
     --bg-elevated: rgba(14, 18, 30, 0.86);
@@ -668,4 +667,112 @@ textarea { min-height: 76px; resize: vertical; }
     border-radius: 16px;
     background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(255, 255, 255, 0.04)), var(--tech-grid-svg);
     background-size: cover, 96px 96px;
-    border: 1px solid rgba(255, 255, 255,
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--accent-mint);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+.comment-item.vip-review { border-left-color: var(--accent-gold); }
+.comment-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.82rem; margin-bottom: 0.3rem; }
+.comment-rating { color: var(--accent-gold); font-weight: 800; }
+
+.pill-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-right: 0.4rem;
+    margin-top: 0.5rem;
+}
+.wa-link { background: #25d366; color: #09130d; }
+.fb-link { background: #1877f2; color: #fff; }
+.fb-logo-icon { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
+
+.sub-nav { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.sub-nav button {
+    padding: 0.5rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(15, 23, 42, 0.82);
+    color: var(--text-main);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bay-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 0.45rem; margin-top: 0.75rem; }
+.bay-box { padding: 0.5rem 0.25rem; border-radius: 12px; text-align: center; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+.bay-free { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.4); }
+.bay-vip { background: rgba(255, 213, 79, 0.18); color: var(--accent-gold); border: 1px solid rgba(255, 213, 79, 0.5); }
+.bay-occ { background: rgba(255, 30, 56, 0.35); color: #fff; border: 1px solid var(--accent-red); }
+.bay-hold { background: rgba(56, 189, 248, 0.2); color: #bae6fd; border: 1px dashed rgba(56, 189, 248, 0.65); }
+
+.duty-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    margin-bottom: 0.9rem;
+}
+.duty-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+}
+.duty-pill.off { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.45); }
+
+.ledger-toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0; }
+.ledger-toolbar button {
+    padding: 0.45rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ledger-toolbar button.active { background: linear-gradient(135deg, var(--accent-red), #be123c); border-color: transparent; }
+
+.book-ledger-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(7, 10, 18, 0.92);
+}
+.book-ledger { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 760px; }
+.book-ledger th, .book-ledger td { padding: 0.58rem 0.65rem; border-bottom: 1px solid rgba(148, 163, 184, 0.16); text-align: left; vertical-align: middle; }
+.book-ledger th { position: sticky; top: 0; background: #10182b; color: var(--accent-gold); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.dept-tag { padding: 0.18rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+.dept-park { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+.dept-wash { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
+.dept-repair { background: rgba(255, 213, 79, 0.2); color: #fde047; }
+
+.bg-photo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+}
